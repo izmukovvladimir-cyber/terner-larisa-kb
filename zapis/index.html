@@ -112,7 +112,6 @@ function render(days){
   var byIso={},months=[];
   days.forEach(function(d){byIso[d.iso]=d;var m=d.iso.slice(0,7);if(months.indexOf(m)<0)months.push(m)});
   el.innerHTML='<label class="l">Выберите дату</label><div class="days"><div class="cal-h"><button type="button" class="ar" data-a="-1" aria-label="Предыдущий месяц">‹</button><b></b><button type="button" class="ar" data-a="1" aria-label="Следующий месяц">›</button></div><div class="grid"></div><div class="tl"></div><div class="slots"></div></div>'+
-    '<label class="l">Что хотите разобрать?</label><textarea data-f="task" placeholder="Пара предложений своими словами"></textarea>'+
     '<label class="l">Имя</label><input data-f="name" autocomplete="given-name" placeholder="Как к вам обращаться">'+
     '<label class="l">Telegram или телефон</label><input data-f="contact" autocomplete="off" placeholder="@ник или +7…">'+
     '<button type="button" class="go">Записаться</button>'+
@@ -145,18 +144,17 @@ function render(days){
   draw();
   el.querySelectorAll("[data-f]").forEach(function(i){i.addEventListener("input",function(){i.classList.remove("bad");clr()})});
   go.onclick=function(){
-    var task=f("task").value.trim(),name=f("name").value.trim(),raw=f("contact").value.trim(),contact="";
+    var name=f("name").value.trim(),raw=f("contact").value.trim(),contact="";
     var nick=raw.replace(/^https?:\/\/t\.me\//,"").replace(/^@+/,""),digits=raw.replace(/\D/g,"");
     if(/^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(nick)) contact="@"+nick; else if(digits.length>=10&&digits.length<=15) contact="+"+digits;
     if(!sel){err("Выберите дату и время");daysEl.scrollIntoView({behavior:"smooth",block:"center"});return}
-    if(!task) return err("Напишите, что хотите разобрать",f("task"));
     if(!name) return err("Напишите имя",f("name"));
     if(!contact) return err("Укажите ник в Telegram (@ник) или телефон",f("contact"));
     go.disabled=true;go.textContent="Отправляю…";
-    var p={src:"zayavka",page:"consult",task:task,slot:sel.v,slot_date:sel.d,slot_time:sel.t,name:name,contact:contact,ts:new Date().toISOString()};
+    var p={src:"zayavka",page:"consult",slot:sel.v,slot_date:sel.d,slot_time:sel.t,name:name,contact:contact,ts:new Date().toISOString()};
     if(contact[0]==="@") p.tg=contact; else p.phone=contact;
     if(test) p.test=true;
-    try{fetch(GS_ME,{method:"POST",mode:"no-cors",body:JSON.stringify({form:"Заявки на встречу","Страница":"consult","Задача":task,"Время":sel.v,"Имя":name,"Ник":contact,"Тест":test?"да":""})})}catch(e){}
+    try{fetch(GS_ME,{method:"POST",mode:"no-cors",body:JSON.stringify({form:"Заявки на встречу","Страница":"consult","Время":sel.v,"Имя":name,"Ник":contact,"Тест":test?"да":""})})}catch(e){}
     fetch(HOOK,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(p)})
     .then(function(r){if(!r.ok)throw 0;
       el.innerHTML='<div class="msg"><b>Заявка у меня</b><p>'+esc(sel.v)+'. Напишу вам в течение часа, подтвержу время и пришлю ссылку Zoom.</p></div>'})
