@@ -79,6 +79,12 @@ var GS_ME="https://script.google.com/macros/s/AKfycbyTp9uBFJHwHGFwJ1ict5Es1vEasQ
 var WD=["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"],MON=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
 var TG='<a href="https://t.me/larisaturner">@larisaturner</a>';
 var el=document.getElementById("bk"),test=/[?&]test=1/.test(location.search);
+// Where the visitor came from: ?from=<tag> (utm_source as fallback), kept for the session; else direct + referrer domain
+var FROM="direct",REF="";
+(function(){var q=new URLSearchParams(location.search),f=(q.get("from")||q.get("utm_source")||"").replace(/[^A-Za-z0-9_.-]/g,"").slice(0,40);
+  try{if(f)sessionStorage.setItem("zapis_from",f);else f=sessionStorage.getItem("zapis_from")||""}catch(e){}
+  if(f){FROM=f;return}
+  try{REF=document.referrer?new URL(document.referrer).hostname:""}catch(e){}})();
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function p2(n){return (n<10?"0":"")+n}
 function fallback(){el.innerHTML='<div class="msg"><b>Свободных окон сейчас нет</b><p>Напишите мне в Telegram '+TG+', подберём время.</p></div>';}
@@ -153,8 +159,9 @@ function render(days){
     go.disabled=true;go.textContent="Отправляю…";
     var p={src:"zayavka",page:"consult",slot:sel.v,slot_date:sel.d,slot_time:sel.t,name:name,contact:contact,ts:new Date().toISOString()};
     if(contact[0]==="@") p.tg=contact; else p.phone=contact;
+    p.from=FROM; if(REF) p.ref=REF;
     if(test) p.test=true;
-    try{fetch(GS_ME,{method:"POST",mode:"no-cors",body:JSON.stringify({form:"Заявки на встречу","Страница":"consult","Время":sel.v,"Имя":name,"Ник":contact,"Тест":test?"да":""})})}catch(e){}
+    try{fetch(GS_ME,{method:"POST",mode:"no-cors",body:JSON.stringify({form:"Заявки на встречу","Страница":"consult","Время":sel.v,"Имя":name,"Ник":contact,"Источник":FROM+(REF?" ("+REF+")":""),"Тест":test?"да":""})})}catch(e){}
     fetch(HOOK,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(p)})
     .then(function(r){if(!r.ok)throw 0;
       el.innerHTML='<div class="msg"><b>Заявка у меня</b><p>'+esc(sel.v)+'. Напишу вам в течение часа, подтвержу время и пришлю ссылку Zoom.</p></div>'})
