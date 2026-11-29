@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Запись на консультацию · Лариса Тернер</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ec;--card:#fff;--navy:#13264a;--navy2:#1d3768;--gold:#b8924a;--fg:#16213a;--mut:#6b7286;--line:#e3ddd0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:500 16px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+.kick{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#d9bd84;margin-bottom:8px}
+h1{font:700 clamp(36px,10vw,48px)/1.02 "Cormorant Garamond",serif}
+h1 em{font-style:italic;color:#e3c58a}
+.sub{color:#d5dcea;margin-top:12px;font-size:16px}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.facts span{border:1px solid rgba(227,197,138,.55);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600;color:#f1e3c4}
+/* variant A: portrait on top, full width, melting into navy */
+.hA .ph{height:430px;background:url(a.jpg) center 18%/cover}
+.hA .ph:after{content:"";position:absolute;left:0;right:0;top:250px;height:180px;background:linear-gradient(rgba(19,38,74,0),var(--navy))}
+.hA .tx{position:relative;margin-top:-70px;padding:0 16px 64px;text-align:center}
+.hA .facts{justify-content:center}
+.card{position:relative;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 18px;margin:-36px 0 28px;box-shadow:0 14px 40px rgba(19,38,74,.08)}
+.l{display:block;font-size:14px;font-weight:800;margin:20px 0 8px}
+.l:first-child{margin-top:0}
+.l small{font-weight:500;color:var(--mut);margin-left:6px}
+textarea,input{width:100%;background:#faf8f3;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;color:var(--fg);font:500 16px/1.45 Manrope,system-ui,sans-serif;outline:none;resize:none}
+textarea{min-height:88px}
+textarea:focus,input:focus{border-color:var(--gold)}
+.bad{border-color:#d6454b!important}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-h b{font:700 24px "Cormorant Garamond",serif;color:var(--navy);text-transform:capitalize}
+.ar{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--navy);font:700 20px/1 Manrope,sans-serif;cursor:pointer}
+.ar:disabled{opacity:.25;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.wd{font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;padding:4px 0}
+.c{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;font:600 15px Manrope,sans-serif;color:#c3c6cf;border:0;background:none}
+.c.free{color:var(--navy);background:#f3ead6;font-weight:800;cursor:pointer;box-shadow:inset 0 0 0 1.5px #dcc38f}
+.c.sel{background:var(--navy);color:#fff;box-shadow:none}
+.tl{font-size:14px;font-weight:800;margin:18px 0 8px}
+.tl small{font-weight:500;color:var(--mut);margin-left:6px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.s{border:1.5px solid var(--line);background:transparent;color:var(--fg);border-radius:12px;padding:10px 0;font:700 14px Manrope,sans-serif;cursor:pointer}
+.s.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.go{display:block;width:100%;margin-top:22px;border:0;border-radius:999px;padding:17px;background:var(--navy);color:#fff;font:800 17px Manrope,sans-serif;cursor:pointer}
+.go:disabled{opacity:.6}
+.note{font-size:13px;color:var(--mut);text-align:center;margin-top:12px}
+.err{font-size:14px;font-weight:700;color:#c8363c;margin-top:12px;text-align:center}
+.msg{text-align:center;padding:12px 4px}
+.msg b{display:block;font:700 28px/1.15 "Cormorant Garamond",serif;margin-bottom:10px;color:var(--navy)}
+.msg p{color:var(--mut)}
+.msg a,.note a{color:var(--navy);font-weight:700}
+.load{color:var(--mut);font-size:14px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:0 0 32px}
+</style>
+</head>
+<body>
+<header class="hero hA"><div class="ph"></div><div class="wrap tx">
+<div class="kick">Лариса Тернер</div>
+<h1>Личная <em>консультация</em></h1>
+<p class="sub">Разберём вашу ситуацию с деньгами и найдём первый шаг к росту дохода и капитала</p>
+<div class="facts"><span>60 минут</span><span>Zoom</span><span>время московское</span></div>
+</div></header>
+<main class="wrap">
+<div class="card" id="bk"><p class="load">Загружаю свободное время…</p></div>
+</main>
+<footer>Масштаб личности в масштаб капитала</footer>
+<script>
+(function(){
+// Free windows: Larisa's Google Sheet "Окна консультаций" (Дата|Время, date only on the day's first row),
+// minus /zapis/booked.json (taken slots, written by scripts/consult_slots.py), minus anything sooner than 3 h.
+var CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vQOv-gzcVmwvRXzS1QPqRV88rQnZoxyYsD6t86bCQV0Eq-VvK8WhV7Tz2gHxS9EslsxQ3R9DBGlAGd8/pub?output=csv";
+var HOOK="https://api.chatplace.io/hooks/01a1e5445c2b71c6bbd1183090abe683b55929c62e3b3b7024e0f079cc2b0a1e2f393a003088b865";
+var GS_ME="https://script.google.com/macros/s/AKfycbyTp9uBFJHwHGFwJ1ict5Es1vEasQk-opDFM_k5-Kbb3xlV61bOiZzOv-oTiUYtmKo/exec"; // Larisa personal sheet copy
+var WD=["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"],MON=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+var TG='<a href="https://t.me/larisaturner">@larisaturner</a>';
+var el=document.getElementById("bk"),test=/[?&]test=1/.test(location.search);
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function p2(n){return (n<10?"0":"")+n}
+function fallback(){el.innerHTML='<div class="msg"><b>Свободных окон сейчас нет</b><p>Напишите мне в Telegram '+TG+', подберём время.</p></div>';}
+function parse(text,booked){
+  var now=Date.now(),msk=new Date(now+3*3600e3),Y=msk.getUTCFullYear(),cur=null,days=[],byKey={},taken={};
+  booked.forEach(function(b){taken[b.d+" "+b.t]=1});
+  text.split(/\r?\n/).slice(1).forEach(function(line){
+    var c=line.split(","),dm=(c[0]||"").trim().match(/^(\d{1,2})\.(\d{1,2})/);
+    if(dm){
+      var y=Y,d=+dm[1],m=+dm[2];
+      // a date more than 2 months in the past means next year (sheet carries no year)
+      if(Date.UTC(y,m-1,d)<Date.UTC(Y,msk.getUTCMonth(),msk.getUTCDate())-60*864e5) y++;
+      cur={y:y,m:m,d:d};
+    }
+    if(!cur) return;
+    ((c.slice(1).join(" ").match(/\d{1,2}[:.]\d{2}/g))||[]).forEach(function(t){
+      var hm=t.split(/[:.]/),h=+hm[0],mi=+hm[1],iso=cur.y+"-"+p2(cur.m)+"-"+p2(cur.d),tt=p2(h)+":"+p2(mi);
+      var at=Date.UTC(cur.y,cur.m-1,cur.d,h-3,mi);
+      if(at-now<3*3600e3||taken[iso+" "+tt]) return;
+      if(!byKey[iso]){byKey[iso]={iso:iso,at:Date.UTC(cur.y,cur.m-1,cur.d),times:[]};days.push(byKey[iso]);}
+      if(byKey[iso].times.indexOf(tt)<0) byKey[iso].times.push(tt);
+    });
+  });
+  days.sort(function(a,b){return a.at-b.at});
+  days.forEach(function(d){d.times.sort()});
+  return days;
+}
+function render(days){
+  if(!days.length) return fallback();
+  var MN=["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"];
+  var byIso={},months=[];
+  days.forEach(function(d){byIso[d.iso]=d;var m=d.iso.slice(0,7);if(months.indexOf(m)<0)months.push(m)});
+  el.innerHTML='<label class="l">Выберите дату</label><div class="days"><div class="cal-h"><button type="button" class="ar" data-a="-1" aria-label="Предыдущий месяц">‹</button><b></b><button type="button" class="ar" data-a="1" aria-label="Следующий месяц">›</button></div><div class="grid"></div><div class="tl"></div><div class="slots"></div></div>'+
+    '<label class="l">Что хотите разобрать?</label><textarea data-f="task" placeholder="Пара предложений своими словами"></textarea>'+
+    '<label class="l">Имя</label><input data-f="name" autocomplete="given-name" placeholder="Как к вам обращаться">'+
+    '<label class="l">Telegram или телефон</label><input data-f="contact" autocomplete="off" placeholder="@ник или +7…">'+
+    '<button type="button" class="go">Записаться</button>'+
+    '<p class="note">Подтвержу время и пришлю ссылку Zoom в Telegram</p>';
+  var mi=0,day=days[0].iso,sel=null;
+  function draw(){
+    var ym=months[mi].split("-"),y=+ym[0],m=+ym[1]-1,first=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7,n=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+    el.querySelector(".cal-h b").textContent=MN[m]+" "+y;
+    el.querySelector('[data-a="-1"]').disabled=mi===0;el.querySelector('[data-a="1"]').disabled=mi===months.length-1;
+    var h=["пн","вт","ср","чт","пт","сб","вс"].map(function(w){return '<div class="wd">'+w+'</div>'}).join("");
+    for(var i=0;i<first;i++) h+='<div></div>';
+    for(var k=1;k<=n;k++){var iso=months[mi]+"-"+p2(k);
+      h+=byIso[iso]?'<button type="button" class="c free'+(iso===day?' sel':'')+'" data-iso="'+iso+'">'+k+'</button>':'<div class="c">'+k+'</div>';}
+    el.querySelector(".grid").innerHTML=h;
+    el.querySelectorAll(".c.free").forEach(function(b){b.onclick=function(){day=b.dataset.iso;sel=null;draw()}});
+    var d=byIso[day],tl=el.querySelector(".tl"),sl=el.querySelector(".slots");
+    if(d&&day.slice(0,7)===months[mi]){var dt=new Date(d.at),lab=dt.getUTCDate()+" "+MON[dt.getUTCMonth()];
+      tl.innerHTML=lab+'<small>'+WD[dt.getUTCDay()]+', время московское</small>';
+      sl.innerHTML=d.times.map(function(t){return '<button type="button" class="s'+(sel&&sel.d===d.iso&&sel.t===t?' on':'')+'" data-d="'+d.iso+'" data-t="'+t+'" data-v="'+esc(lab+", "+WD[dt.getUTCDay()]+", "+t+" МСК")+'">'+t+'</button>'}).join("");
+      sl.querySelectorAll(".s").forEach(function(b){b.onclick=function(){
+        sl.querySelectorAll(".s").forEach(function(x){x.classList.remove("on")});b.classList.add("on");sel={d:b.dataset.d,t:b.dataset.t,v:b.dataset.v};daysEl.classList.remove("bad");clr();}});
+    } else {tl.innerHTML='';sl.innerHTML='';}
+  }
+  el.querySelectorAll(".ar").forEach(function(b){b.onclick=function(){mi+=+b.dataset.a;
+    var f=days.filter(function(d){return d.iso.slice(0,7)===months[mi]})[0];if(f&&day.slice(0,7)!==months[mi]){day=f.iso;sel=null}draw()}});
+  var go=el.querySelector(".go"),daysEl=el.querySelector(".days");
+  function f(n){return el.querySelector('[data-f="'+n+'"]')}
+  function clr(){var e=el.querySelector(".err");if(e)e.remove()}
+  function err(msg,bad){clr();var d=document.createElement("div");d.className="err";d.textContent=msg;go.insertAdjacentElement("afterend",d);if(bad){bad.classList.add("bad");if(bad.focus)bad.focus()}}
+  draw();
+  el.querySelectorAll("[data-f]").forEach(function(i){i.addEventListener("input",function(){i.classList.remove("bad");clr()})});
+  go.onclick=function(){
+    var task=f("task").value.trim(),name=f("name").value.trim(),raw=f("contact").value.trim(),contact="";
+    var nick=raw.replace(/^https?:\/\/t\.me\//,"").replace(/^@+/,""),digits=raw.replace(/\D/g,"");
+    if(/^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(nick)) contact="@"+nick; else if(digits.length>=10&&digits.length<=15) contact="+"+digits;
+    if(!sel){err("Выберите дату и время");daysEl.scrollIntoView({behavior:"smooth",block:"center"});return}
+    if(!task) return err("Напишите, что хотите разобрать",f("task"));
+    if(!name) return err("Напишите имя",f("name"));
+    if(!contact) return err("Укажите ник в Telegram (@ник) или телефон",f("contact"));
+    go.disabled=true;go.textContent="Отправляю…";
+    var p={src:"zayavka",page:"consult",task:task,slot:sel.v,slot_date:sel.d,slot_time:sel.t,name:name,contact:contact,ts:new Date().toISOString()};
+    if(contact[0]==="@") p.tg=contact; else p.phone=contact;
+    if(test) p.test=true;
+    try{fetch(GS_ME,{method:"POST",mode:"no-cors",body:JSON.stringify({form:"Заявки на встречу","Страница":"consult","Задача":task,"Время":sel.v,"Имя":name,"Ник":contact,"Тест":test?"да":""})})}catch(e){}
+    fetch(HOOK,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(p)})
+    .then(function(r){if(!r.ok)throw 0;
+      el.innerHTML='<div class="msg"><b>Заявка у меня</b><p>'+esc(sel.v)+'. Напишу вам в течение часа, подтвержу время и пришлю ссылку Zoom.</p></div>'})
+    .catch(function(){go.disabled=false;go.textContent="Записаться";err("Не отправилось. Попробуйте ещё раз или напишите в Telegram @larisaturner")});
+  };
+}
+var bk=fetch("/zapis/booked.json?"+Date.now()).then(function(r){return r.ok?r.json():[]}).catch(function(){return []});
+var cs=fetch(CSV).then(function(r){if(!r.ok)throw 0;return r.text()});
+Promise.all([cs,bk]).then(function(a){render(parse(a[0],a[1]||[]))}).catch(fallback);
+})();
+</script>
+</body>
+</html>
