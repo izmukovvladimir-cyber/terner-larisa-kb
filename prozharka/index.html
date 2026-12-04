@@ -61,6 +61,13 @@ ul.dots li:before{content:"";position:absolute;left:0;top:24px;width:9px;height:
 .final h2{font-size:clamp(20px,5.2vw,36px);line-height:1.15}
 footer{padding:40px 0 60px;text-align:center;font-size:12px;color:var(--mut)}
 footer nav a{color:var(--fg);margin:0 10px}
+.wk{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr;gap:4px;align-items:start;border:1px solid var(--hair);border-radius:22px;padding:26px 20px;margin-top:24px;background:rgba(255,255,255,.02)}
+.wk .ar{color:var(--acc);font-size:24px;text-align:center;padding-top:6px}
+.wk .d{font-family:Unbounded,sans-serif;font-size:12px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.08em;margin:12px 0 4px}
+.wk h3{font-family:Unbounded,sans-serif;font-size:17px;margin-bottom:8px}
+.wk p{color:var(--mut);font-size:15px;line-height:1.5}.wk p b{color:var(--fg)}
+.wkf{margin-top:18px;padding-top:16px;border-top:1px solid var(--hair);font-size:17px}.wkf span{color:var(--acc);font-weight:700}
+@media (max-width:640px){.wk{grid-template-columns:1fr;gap:0}.wk .ar{transform:rotate(90deg);padding:6px 0;text-align:left;width:24px}}
 </style><style>
 .gift.on{display:block}
 .sbar{display:none;position:fixed;left:0;right:0;top:0;z-index:60;background:linear-gradient(90deg,#ff5a14,#ff9248);color:#160803;text-align:center;font:700 14px/1.3 Manrope,sans-serif;padding:9px 12px}
@@ -100,7 +107,7 @@ h2 .em{margin:0 0 0 6px}
   <div class="hcard">
   <div class="names"><div><b>Лариса Тернер</b>денежный психолог</div><div style="text-align:right"><b>Джонни</b>продюсер</div></div>
   <p class="sub">Жарим твой бизнес с двух сторон: деньги внутри и маркетинг снаружи</p>
-  <p class="sub2">Час в Zoom с психологом и продюсером + неделя обратной связи, где мы рядом и отвечаем на твои вопросы.</p>
+  <p class="sub2">Живая встреча с психологом и продюсером + 7 дней в чате с нами + финальный созвон.</p>
   </div>
   <a class="btn" href="https://lifetime.payform.ru/?do=pay&amp;products[0][name]=%D0%9F%D1%80%D0%BE%D0%B6%D0%B0%D1%80%D0%BA%D0%B0%20%D1%852%3A%20%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%B5%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%81%D0%B5%D1%81%D1%81%D0%B8%D1%8F%20%D1%81%20%D0%BC%D0%B0%D1%80%D0%BA%D0%B5%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%BE%D0%BC%20%D0%B8%20%D0%B4%D0%B5%D0%BD%D0%B5%D0%B6%D0%BD%D1%8B%D0%BC%20%D0%BF%D1%81%D0%B8%D1%85%D0%BE%D0%BB%D0%BE%D0%B3%D0%BE%D0%BC&amp;products[0][price]=7000&amp;products[0][quantity]=1&amp;products[0][paid_content]=%D0%A1%D0%BF%D0%B0%D1%81%D0%B8%D0%B1%D0%BE%20%D0%B7%D0%B0%20%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D1%83%21%20%D0%A1%D0%BB%D0%B5%D0%B4%D1%83%D1%8E%D1%89%D0%B8%D0%B9%20%D1%88%D0%B0%D0%B3:%20%D0%B2%D1%8B%D0%B1%D0%B5%D1%80%D0%B8%D1%82%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%20%D0%B2%D1%81%D1%82%D1%80%D0%B5%D1%87%D0%B8%20%D0%BD%D0%B0%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5%20https://terner-larisa.ru/prozharka/%3Fpaid%3D1%23zapis&amp;urlSuccess=https%3A%2F%2Fterner-larisa.ru%2Fprozharka%2F%3Fpaid%3D1%23zapis" target="_blank" rel="noopener">Заказать прожарку</a>
  </div>
@@ -137,25 +144,30 @@ h2 .em{margin:0 0 0 6px}
 <section>
  <div class="wrap">
   <div class="idx"><b>03</b>Как проходит?</div>
-  <h2>Это <em>живая встреча</em></h2>
-  <p class="lead">Никаких записей, которые ты «посмотришь как-нибудь потом».</p>
-  <ol class="rows">
-   <li><span>Перед встречей: 4 коротких вопроса и ссылки на твой блог и продукты. Мы готовимся заранее, и на встрече уже не тратим время на «расскажите о себе».</span><img class="em" style="transform:rotate(8deg)" src="em/1f4dd.svg" alt=""></li>
-   <li><span>60 минут в Zoom: смотрим на твою ситуацию с двух сторон и сразу собираем выводы.</span><img class="em" style="transform:rotate(-13deg)" src="em/1f4bb.svg" alt=""></li>
-   <li><span>Неделя в рабочем чате: ты внедряешь, мы отвечаем на вопросы. Застрял на каком-то шаге, пишешь, сразу разбираемся.</span><img class="em" style="transform:rotate(11deg)" src="em/1f4ac.svg" alt=""></li>
-   <li><span>Финальный созвон в конце недели (20 минут): смотрим, что получилось, и поправляем, где необходимо.</span><img class="em" style="transform:rotate(-8deg)" src="em/2705.svg" alt=""></li>
-  </ol>
+  <h2>Неделя <em>личного интенсива</em></h2>
+  <p class="lead">Обычно после консультации ты остаёшься один на один со списком «надо сделать». Через три дня он уже лежит где-то в заметках, а жизнь идёт как шла. Мы сделали по-другому: <b>самое важное у нас начинается после первой встречи.</b></p>
+  <div class="wk">
+   <div class="st"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ff6a1f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg><div class="d">День 1</div><h3>Живая встреча</h3><p>Разбираем твою ситуацию с двух сторон: деньги и маркетинг. Собираем ближайшие шаги <b>именно под тебя</b>.</p></div><div class="ar">→</div>
+   <div class="st"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ff6a1f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg><div class="d">Дни 2–6</div><h3>Чат с нами</h3><p>Делаешь шаг по понятной инструкции, присылаешь, <b>в тот же день</b> получаешь разбор и докручиваешь.</p></div><div class="ar">→</div>
+   <div class="st"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ff6a1f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg><div class="d">День 7</div><h3>Финальный созвон</h3><p>Смотрим, <b>что реально сдвинулось</b>, и решаем, куда идти дальше.</p></div>
+  </div>
+  <p class="wkf">Вместо списка «на потом» <span>7 дней, когда ты делаешь</span>, и мы рядом.</p>
+  <p class="mut" style="margin:18px 0 26px">Перед встречей 4 коротких вопроса и ссылки на твой блог и продукты. Мы готовимся заранее, поэтому на встрече сразу говорим о главном.</p>
   <a class="btn" href="https://lifetime.payform.ru/?do=pay&amp;products[0][name]=%D0%9F%D1%80%D0%BE%D0%B6%D0%B0%D1%80%D0%BA%D0%B0%20%D1%852%3A%20%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%B5%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%81%D0%B5%D1%81%D1%81%D0%B8%D1%8F%20%D1%81%20%D0%BC%D0%B0%D1%80%D0%BA%D0%B5%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%BE%D0%BC%20%D0%B8%20%D0%B4%D0%B5%D0%BD%D0%B5%D0%B6%D0%BD%D1%8B%D0%BC%20%D0%BF%D1%81%D0%B8%D1%85%D0%BE%D0%BB%D0%BE%D0%B3%D0%BE%D0%BC&amp;products[0][price]=7000&amp;products[0][quantity]=1&amp;products[0][paid_content]=%D0%A1%D0%BF%D0%B0%D1%81%D0%B8%D0%B1%D0%BE%20%D0%B7%D0%B0%20%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D1%83%21%20%D0%A1%D0%BB%D0%B5%D0%B4%D1%83%D1%8E%D1%89%D0%B8%D0%B9%20%D1%88%D0%B0%D0%B3:%20%D0%B2%D1%8B%D0%B1%D0%B5%D1%80%D0%B8%D1%82%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%20%D0%B2%D1%81%D1%82%D1%80%D0%B5%D1%87%D0%B8%20%D0%BD%D0%B0%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5%20https://terner-larisa.ru/prozharka/%3Fpaid%3D1%23zapis&amp;urlSuccess=https%3A%2F%2Fterner-larisa.ru%2Fprozharka%2F%3Fpaid%3D1%23zapis" target="_blank" rel="noopener">Заказать прожарку</a>
  </div>
 </section>
 
 <section class="alt">
  <div class="wrap">
-  <div class="idx"><b>04</b>Что останется у тебя?</div>
-  <div class="card"><b class="n"><img class="em" src="em/1f5fa.svg" alt="">01</b>Карта бизнеса: чёткое представление о продукте, аудитории, привлечении и продажах. Без «ну, я как-то так продаю».</div>
-  <div class="card"><b class="n"><img class="em" src="em/1f9ed.svg" alt="">02</b>Карта твоих внутренних опор и денежных сценариев: понимание, что держит тебя и что тормозит.</div>
-  <div class="card"><b class="n"><img class="em" src="em/1f463.svg" alt="">03</b>От 1 до 3 шагов, с которых начать. Всего три, их реально сделать за неделю.</div>
-  <p class="lead" style="margin-top:28px">Мы не обещаем удвоить доход за час. <b>Мы обещаем ясность:</b> узнаешь, что мешает именно тебе и с чего начать.</p>
+  <div class="idx"><b>04</b>Что у тебя появится?</div>
+  <h2>После <em>этой недели</em></h2>
+  <p class="lead">Понятные шаги, собранные под тебя. Без шаблонов «для всех экспертов».</p>
+  <div class="card"><b class="n"><img class="em" src="em/1f4b8.svg" alt="">01</b>Новая цена, которую ты называешь вслух спокойно, без чувства вины.</div>
+  <div class="card"><b class="n"><img class="em" src="em/1f9ed.svg" alt="">02</b>Сильный оффер, понятный с первого прочтения, и ясность, кому его предлагать.</div>
+  <div class="card"><b class="n"><img class="em" src="em/1f4e3.svg" alt="">03</b>Первый пост или сообщение, которое ведёт к покупке: крючок, на который откликается именно твоя аудитория.</div>
+  <div class="card"><b class="n"><img class="em" src="em/1f9e0.svg" alt="">04</b>Разбор твоего финансового мышления: что держит и что тормозит, когда дело доходит до денег.</div>
+  <p class="lead" style="margin-top:28px"><b>Через неделю у тебя то, что раньше было только в планах:</b> цена, оффер, понятные шаги к продаже.</p>
+  <p class="mut" style="margin-top:14px">Это та же работа, что внутри наших программ, только сжатая до 7 дней. Прожарка даёт попробовать эту работу на себе за одну неделю.</p>
  </div>
 </section>
 
@@ -191,8 +203,8 @@ h2 .em{margin:0 0 0 6px}
   <h2>Прожарка х2 <img class="em" src="em/1f525.svg" alt=""></h2>
   <div class="big">7 000 ₽</div>
   <div class="stimer">Цена после видео действует ещё <span class="tleft">24:00:00</span></div>
-  <p class="lead" style="margin-top:18px">60 минут с двумя специалистами + неделя ответов в чате + финальный созвон 20 минут.</p>
-  <p class="each"><b>Это меньше 3 500 ₽ на каждого из нас.</b> Дешевле очередного курса, который ты купишь «на всякий случай» и не досмотришь.</p>
+  <p class="lead" style="margin-top:18px">Две живые встречи + 7 дней плотной работы с личной обратной связью в чате.</p>
+  <p class="each">Полезнее очередного курса, который ты купишь «на всякий случай» и бросишь на середине.</p>
   <a class="btn" href="https://lifetime.payform.ru/?do=pay&amp;products[0][name]=%D0%9F%D1%80%D0%BE%D0%B6%D0%B0%D1%80%D0%BA%D0%B0%20%D1%852%3A%20%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%B5%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%81%D0%B5%D1%81%D1%81%D0%B8%D1%8F%20%D1%81%20%D0%BC%D0%B0%D1%80%D0%BA%D0%B5%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%BE%D0%BC%20%D0%B8%20%D0%B4%D0%B5%D0%BD%D0%B5%D0%B6%D0%BD%D1%8B%D0%BC%20%D0%BF%D1%81%D0%B8%D1%85%D0%BE%D0%BB%D0%BE%D0%B3%D0%BE%D0%BC&amp;products[0][price]=7000&amp;products[0][quantity]=1&amp;products[0][paid_content]=%D0%A1%D0%BF%D0%B0%D1%81%D0%B8%D0%B1%D0%BE%20%D0%B7%D0%B0%20%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D1%83%21%20%D0%A1%D0%BB%D0%B5%D0%B4%D1%83%D1%8E%D1%89%D0%B8%D0%B9%20%D1%88%D0%B0%D0%B3:%20%D0%B2%D1%8B%D0%B1%D0%B5%D1%80%D0%B8%D1%82%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%20%D0%B2%D1%81%D1%82%D1%80%D0%B5%D1%87%D0%B8%20%D0%BD%D0%B0%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B5%20https://terner-larisa.ru/prozharka/%3Fpaid%3D1%23zapis&amp;urlSuccess=https%3A%2F%2Fterner-larisa.ru%2Fprozharka%2F%3Fpaid%3D1%23zapis" target="_blank" rel="noopener">Заказать прожарку<small>оплата 7 000 ₽</small></a>
   <div class="gift"><img src="gift.svg" alt="" style="height:1.1em;vertical-align:-.18em;margin:0 4px"> Если тебе пришло приглашение в наше исследование, Прожарку ты можешь получить <b>в подарок</b>: оплачивать ничего не нужно, после интервью мы сами договоримся о времени.</div>
  </div>
@@ -214,7 +226,7 @@ h2 .em{margin:0 0 0 6px}
    <dt>Мне нужно что-то готовить?</dt><dd>Ответить на 4 вопроса до встречи. Всё остальное делаем вместе.</dd>
    <dt>А если у меня ещё нет продукта?</dt><dd>Приходи. Разберём, с какого продукта тебе начать и кому его продавать.</dd>
    <dt>Вы будете мне что-то продавать на встрече?</dt><dd>Встреча про тебя. Если увидим, что тебе подходит наша мастер-группа, расскажем в конце. Решаешь ты.</dd>
-   <dt>А если не успею внедрить за неделю?</dt><dd>Для этого и есть чат и финальный созвон: подстроим шаги под твой темп.</dd>
+   <dt>А если не успею внедрить за неделю?</dt><dd>Для этого и есть чат и финальный созвон. Ты идёшь не в одиночку: подстраиваем шаги под твой темп, а на финальном созвоне решаем, что делать дальше.</dd>
   </dl>
  </div>
 </section>
