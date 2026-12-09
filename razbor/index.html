@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Заявка на разбор 2 декабря</title>
+<title>Заявка на разбор 23 декабря</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
@@ -58,30 +58,30 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-i
 <main class="wrap">
   <div class="k">Финансовая зрелость · разборы</div>
   <h1>Разберём <i>вашу ситуацию</i> с деньгами</h1>
-  <p class="lead">В группе «Финансовая зрелость» мы с коллегой Александрой Волковой разберём реальные ситуации участников. Смотрим с двух сторон: что происходит с деньгами и что происходит с человеком. <b>Обычно такие консультации платные, в этот раз бесплатно.</b></p>
-  <div class="date">2 декабря, 15:00 по Москве</div>
-  <div class="seats"><b>Мест всего 5</b> · заявки до 12:00 МСК среды, 2 декабря</div>
+  <p class="lead">В группе «Финансовая зрелость» мы с коллегой Наталией Иванниковой, психологом и по совместительству нумерологом, разберём реальные ситуации участников. Смотрим с разных сторон: что происходит с деньгами, что происходит с человеком и что говорит его дата рождения. <b>Обычно такие консультации платные, в этот раз бесплатно.</b></p>
+  <div class="date">23 декабря, 15:00 по Москве</div>
+  <div class="seats"><b>Мест всего 5</b> · заявки до 12:00 МСК среды, 23 декабря</div>
   <div class="hosts">
     <div class="h"><img src="larisa.jpg" alt="Лариса Тернер"><div><b>Лариса Тернер</b><span>врач-психотерапевт, 27 лет в психологии</span></div></div>
-    <div class="h"><img src="aleksandra.jpg" alt="Александра Волкова"><div><b>Александра Волкова</b><span>инвестор и финансист, 20 лет в финансах, Амстердам</span></div></div>
+    <div class="h"><img src="natalia.jpg" alt="Наталия Иванникова"><div><b>Наталия Иванникова</b><span>психолог и нумеролог, метод «Карта подсознания»</span></div></div>
   </div>
   <p class="tl">Разбор пригодится, если вы:</p>
   <ul class="t">
-    <li>платите кредиты и чувствуете, что работаете на банк, а конца всё не видно</li>
+    <li>хотите зарабатывать больше, делаете много, а доход стоит на месте и капитал не складывается</li>
     <li>знаете, что ваша работа стоит дороже, но называете цену и тут же делаете скидку</li>
-    <li>стараетесь больше, чем когда-либо, а доход стоит на месте</li>
+    <li>платите кредиты и чувствуете, что работаете на банк, а конца всё не видно</li>
   </ul>
 
   <div class="bk" id="f">
     <label class="l">Что хотите разобрать?</label>
     <div class="ch" data-g="topic">
-      <button type="button">Долги и кредиты</button>
+      <button type="button">Хочу зарабатывать больше, но не получается</button>
       <button type="button">Не получается продавать дорого</button>
-      <button type="button">Первый шаг к росту дохода</button>
+      <button type="button">Долги и кредиты</button>
       <button type="button">Другое</button>
     </div>
     <label class="l">Ваша ситуация<small>пара предложений своими словами</small></label>
-    <textarea data-f="sit" placeholder="Например: доход есть, но всё уходит на кредиты, и я не понимаю, с чего начать"></textarea>
+    <textarea data-f="sit" placeholder="Например: работаю много, а доход третий год на одном уровне, и я не понимаю, что менять"></textarea>
     <label class="l">Доход в месяц<small>по желанию</small></label>
     <div class="ch" data-g="inc">
       <button type="button">до 100 тыс.</button>
@@ -89,6 +89,8 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-i
       <button type="button">300-700 тыс.</button>
       <button type="button">больше 700 тыс.</button>
     </div>
+    <label class="l">Дата рождения<small>Наталия посмотрит её как нумеролог</small></label>
+    <input data-f="bd" inputmode="numeric" autocomplete="bday" placeholder="ДД.ММ.ГГГГ">
     <label class="l">Имя</label>
     <input data-f="name" autocomplete="given-name" placeholder="Как к вам обращаться">
     <label class="l">Ник в Telegram</label>
@@ -112,18 +114,19 @@ el.querySelectorAll(".ch").forEach(function(g){g.querySelectorAll("button").forE
   g.classList.remove("bad");var e=el.querySelector(".err");if(e)e.remove();};});});
 el.querySelectorAll("[data-f]").forEach(function(i){i.addEventListener("input",function(){i.classList.remove("bad");var e=el.querySelector(".err");if(e)e.remove();});});
 go.onclick=function(){
-  var sit=f("sit").value.trim(),name=f("name").value.trim(),tg=f("tg").value.trim().replace(/^@+/,"").replace(/^https?:\/\/t\.me\//,"");
+  var sit=f("sit").value.trim(),name=f("name").value.trim(),bd=f("bd").value.trim(),tg=f("tg").value.trim().replace(/^@+/,"").replace(/^https?:\/\/t\.me\//,"");
   if(!sel.topic){var g=el.querySelector('[data-g="topic"]');g.classList.add("bad");return err("Выберите, что хотите разобрать");}
   if(!sit) return err("Напишите пару слов о своей ситуации",f("sit"));
+  if(!/^\d{1,2}[.\/-]\d{1,2}[.\/-]\d{4}$/.test(bd)) return err("Напишите дату рождения: ДД.ММ.ГГГГ",f("bd"));
   if(!name) return err("Напишите имя",f("name"));
   if(!/^[A-Za-z0-9_]{4,32}$/.test(tg)) return err("Проверьте ник в Telegram: латиница, цифры и _",f("tg"));
   go.disabled=true;go.textContent="Отправляем…";
-  var task=sel.topic+". "+sit+(sel.inc?" (доход "+sel.inc+")":"");
-  var p={src:"zayavka",page:"razbor",gift:false,paid:false,task:task,slot:"эфир 2 декабря 15:00 МСК",name:name,tg:"@"+tg,topic:sel.topic,income:sel.inc,ts:new Date().toISOString()};
+  var task=sel.topic+". "+sit+(sel.inc?" (доход "+sel.inc+")":"")+". Дата рождения "+bd;
+  var p={src:"zayavka",page:"razbor",gift:false,paid:false,task:task,slot:"эфир 23 декабря 15:00 МСК",name:name,tg:"@"+tg,topic:sel.topic,income:sel.inc,birthdate:bd,ts:new Date().toISOString()};
   if(test)p.test=true;
-  try{fetch(GS,{method:"POST",mode:"no-cors",body:JSON.stringify({form:"Заявки на разбор 02.12","Страница":"razbor","Тема":sel.topic,"Ситуация":sit,"Доход":sel.inc,"Имя":name,"Ник":"@"+tg,"Тест":test?"да":""})})}catch(e){}
+  try{fetch(GS,{method:"POST",mode:"no-cors",body:JSON.stringify({form:"Заявки на разбор 23.12","Страница":"razbor","Тема":sel.topic,"Ситуация":sit,"Доход":sel.inc,"Дата рождения":bd,"Имя":name,"Ник":"@"+tg,"Тест":test?"да":""})})}catch(e){}
   fetch(HOOK,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(p)})
-  .then(function(r){if(!r.ok)throw 0;el.innerHTML='<div class="ok"><b>Заявка принята</b><p>Спасибо! Напишем вам в Telegram до 2 декабря.</p></div>';})
+  .then(function(r){if(!r.ok)throw 0;el.innerHTML='<div class="ok"><b>Заявка принята</b><p>Спасибо! Напишем вам в Telegram до 23 декабря.</p></div>';})
   .catch(function(){go.disabled=false;go.textContent="Оставить заявку";err("Не отправилось, попробуйте ещё раз");});
 };
 })();
