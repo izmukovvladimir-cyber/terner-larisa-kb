@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>КЛЕВЕР · Диагностика финансового состояния</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--navy:#0e1834;--card:#1a2852;--line:rgba(217,183,122,.28);--gold:#d9b77a;--gold2:#f0d9a6;--cream:#f6efe2;--muted:#9aa6c4;--ink:#14203f}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:#0a1128}
+body{min-height:100vh;min-height:100dvh;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--cream);-webkit-font-smoothing:antialiased;
+ background:radial-gradient(120% 60% at 50% 0%,#1d2d5c 0%,var(--navy) 55%,#0b142c 100%) fixed #0e1834}
+.serif{font-family:"Playfair Display",Georgia,"Times New Roman",serif}
+.gold{color:var(--gold)}
+i.gold,.serif i{font-style:italic;color:var(--gold)}
+.app{max-width:440px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:0 22px calc(24px + env(safe-area-inset-bottom,0px))}
+.top{height:54px;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.top b{font:700 14px Manrope,sans-serif;letter-spacing:.24em;color:#fff}
+.top .lv-count{position:absolute;right:0;display:flex;align-items:center;gap:6px;font:700 14px Manrope,sans-serif}
+.scr{flex:1;display:flex;flex-direction:column;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{font:700 11px Manrope,sans-serif;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+.card{background:linear-gradient(180deg,rgba(32,48,96,.75),rgba(22,35,74,.75));border:1px solid var(--line);border-radius:20px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border:0;border-radius:16px;cursor:pointer;
+ background:linear-gradient(180deg,#ecd29c,#c99f5c);color:var(--ink);font:700 16.5px Manrope,sans-serif;box-shadow:0 10px 30px rgba(217,183,122,.28);padding:0 18px;text-align:center}
+.btn:active{transform:scale(.99)}
+.btn[disabled]{opacity:.6}
+.btn2{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border-radius:16px;border:1px solid var(--line);background:rgba(217,183,122,.06);color:var(--gold2);font:600 15px Manrope,sans-serif;cursor:pointer;margin-top:10px}
+.foot{margin-top:auto;padding-top:22px}
+.sticky{position:sticky;bottom:0;padding:14px 0 calc(6px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(11,20,44,0),#0b142c 38%)}
+/* start */
+.halo{display:inline-flex;width:104px;height:104px;border-radius:50%;align-items:center;justify-content:center;border:1px solid var(--line);background:radial-gradient(circle,rgba(217,183,122,.14),rgba(217,183,122,0) 70%)}
+h1{font-weight:500;font-size:34px;line-height:1.12;margin-top:12px}
+.rule{width:48px;height:1px;background:var(--gold);margin:18px auto;opacity:.7}
+.lead{font-size:16px;line-height:1.6;color:#d6dcec}
+.author{padding:14px 16px;display:flex;gap:14px;align-items:center;margin-top:28px}
+.author img{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--gold);object-fit:cover;flex:none}
+.author div{font-size:13px;line-height:1.45;color:#c9d1e6}
+.author b{color:var(--cream)}
+/* question */
+.qtop{display:flex;align-items:center;justify-content:space-between;padding-top:8px;min-height:30px}
+.back{display:flex;align-items:center;gap:6px;font:600 14px Manrope,sans-serif;color:var(--muted);background:none;border:0;cursor:pointer;padding:4px 0}
+.cnt{font:600 13px Manrope,sans-serif;color:var(--muted)}
+.cnt b{color:var(--gold)}
+.bar{display:flex;gap:4px;margin-top:14px}
+.bar span{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.12)}
+.bar span.on{background:var(--gold)}
+h2{font-weight:500;font-size:27px;line-height:1.25;margin-top:30px}
+.note{margin-top:12px;font-size:14px;line-height:1.5;color:var(--muted)}
+.opts{margin-top:24px;display:flex;flex-direction:column;gap:11px}
+.opt{width:100%;text-align:left;min-height:60px;border-radius:16px;border:1px solid var(--line);background:rgba(26,40,82,.6);display:flex;align-items:center;gap:16px;padding:12px 18px;color:var(--cream);cursor:pointer;font:inherit}
+.opt .dot{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--gold);flex:none;position:relative}
+.opt.on{border-color:var(--gold);background:linear-gradient(90deg,rgba(217,183,122,.22),rgba(217,183,122,.06))}
+.opt.on .dot::after{content:"";position:absolute;inset:3.5px;border-radius:50%;background:var(--gold)}
+.opt .tx b{display:block;font:600 16px/1.3 Manrope,sans-serif}
+.opt .tx small{display:block;margin-top:4px;font-size:13px;line-height:1.4;color:var(--muted)}
+textarea,input{width:100%;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(8,14,32,.45);color:var(--cream);padding:14px 16px;font:500 16px/1.5 Manrope,sans-serif;outline:none;resize:none}
+textarea{min-height:130px}
+textarea:focus,input:focus{border-color:var(--gold)}
+textarea::placeholder,input::placeholder{color:#6f7ca0}
+.field{margin-top:22px}
+.own{margin-top:12px}
+.err{margin-top:12px;font-size:14px;font-weight:600;color:#f0a58f}
+.quote{margin-top:22px;padding:14px 16px;border-left:3px solid var(--gold);background:rgba(217,183,122,.07);border-radius:0 14px 14px 0;font-size:15px;line-height:1.5;color:#e4e8f3}
+.mini-clover{display:block;text-align:center;margin-top:26px;opacity:.9}
+/* say / calc */
+.say{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding-bottom:30px}
+.say p{font-size:18px;line-height:1.6;color:#e4e8f3;margin-top:14px}
+.say p:first-of-type{font-family:"Playfair Display",Georgia,serif;font-size:25px;line-height:1.3;color:var(--cream)}
+.spin{animation:spin 2.4s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* result */
+.who{margin-top:10px;padding:18px;display:flex;gap:16px;align-items:center}
+.ava{flex:none;width:84px;height:84px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#f0d9a6,#b88a46)}
+.ava>div{width:100%;height:100%;border-radius:50%;background:linear-gradient(160deg,#2a3c72,#16234a);display:flex;align-items:center;justify-content:center;font:500 38px "Playfair Display",Georgia,serif;color:var(--gold2);overflow:hidden}
+.ava img{width:100%;height:100%;object-fit:cover;display:block}
+.pname{font:600 15px Manrope,sans-serif;color:#c9d1e6}
+.persona{font-size:25px;line-height:1.15;margin-top:4px;font-weight:500}
+.ladder{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.lv{min-height:40px;border-radius:12px;display:flex;align-items:center;gap:12px;padding:0 14px;font:500 14.5px Manrope,sans-serif;color:#8390b3;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02)}
+.lv .n{width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font:600 11px Manrope,sans-serif;flex:none}
+.lv.cur{background:linear-gradient(90deg,rgba(217,183,122,.26),rgba(217,183,122,.08));border-color:var(--gold);color:var(--cream);font-weight:700}
+.lv.cur .n{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.lv .you{margin-left:auto;font:700 10px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.leak{margin-top:14px;padding:13px 16px;border-color:rgba(217,183,122,.45)}
+.leaves{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.leaves .l{display:flex;align-items:center;gap:8px;font:600 14px Manrope,sans-serif}
+.leaves small{font-size:12px;color:var(--muted);text-align:right}
+.track{height:6px;border-radius:3px;background:rgba(255,255,255,.1);margin-top:9px}
+.track div{width:2%;height:100%;border-radius:3px;background:linear-gradient(90deg,#c99f5c,#f0d9a6)}
+.sect{margin-top:26px}
+.sect h3{font:500 21px/1.3 "Playfair Display",Georgia,serif;margin-top:8px}
+.sect p{font-size:15px;line-height:1.6;color:#d6dcec;margin-top:10px}
+.sect p b{color:var(--gold2);font-weight:600}
+/* task */
+.tcard{margin-top:20px;padding:20px 20px 22px;position:relative;overflow:hidden}
+.tcard::before{content:"";position:absolute;left:0;top:20px;bottom:22px;width:3px;background:var(--gold);border-radius:0 2px 2px 0}
+.tcard ol{margin:12px 0 0 18px;font-size:15.5px;line-height:1.55}
+.tcard ol li{margin-top:6px}
+.tcard p{font-size:14.5px;line-height:1.5;color:#c9d1e6;margin-top:12px}
+.num{display:grid;gap:10px;margin-top:18px}
+.num label{display:block;font:600 13px Manrope,sans-serif;color:var(--muted);margin-bottom:6px}
+.small{margin-top:10px;text-align:center;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.small b{color:#c9d1e6}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+(function(){
+"use strict";
+// ---- config ----
+var HOOK_DIAG="https://api.chatplace.io/hooks/01a269da533d71fd9ad00d453d9d278f78da3f1838f9f98e79af627a7bf398473a16c3f4543030d6";   // ChatPlace incoming webhook «КЛЕВЕР страница»
+var HOOK_TASK="https://api.chatplace.io/hooks/01a269da5b767240b6543bad46edeac0ecc63136ddc84de5ee6b199a8f6fa50f95c532f59a69392d";   // ChatPlace incoming webhook «КЛЕВЕР задание 1»
+var GS="https://script.google.com/macros/s/AKfycbyTp9uBFJHwHGFwJ1ict5Es1vEasQk-opDFM_k5-Kbb3xlV61bOiZzOv-oTiUYtmKo/exec"; // Larisa personal sheet, form "КЛЕВЕР" gets its own tab
+var BOT="https://t.me/turnelarisa_bot";
+var LAR="data:image/jpeg;base64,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";
+
+// ---- Telegram / URL context ----
+var TG=null, U={};
+try{ if(window.Telegram&&Telegram.WebApp){ TG=Telegram.WebApp; TG.ready(); try{TG.expand()}catch(e){} try{TG.setHeaderColor("#0e1834");TG.setBackgroundColor("#0e1834")}catch(e){} U=(TG.initDataUnsafe&&TG.initDataUnsafe.user)||{}; } }catch(e){}
+var P=new URLSearchParams(location.search);
+var CID=(P.get("cid")||"").replace(/[^0-9a-fA-F-]/g,"").slice(0,40);
+var TEST=P.get("test")==="1";
+var NAME=String(U.first_name||P.get("n")||"").replace(/[<>{}]/g,"").trim().slice(0,40);
+if(/^\{\{/.test(P.get("n")||"")) NAME="";
+var PHOTO=U.photo_url||"";
+
+// ---- clover svg (same geometry as the mockups) ----
+var LEAF="M0 0 C -15 -5 -21 -22 -11 -31 C -5 -36 0 -32 0 -27 C 0 -32 5 -36 11 -31 C 21 -22 15 -5 0 0 Z";
+function clover(size,sw,fill,vein,stroke){
+  sw=sw||1.6; fill=fill||"none"; stroke=stroke||"#d9b77a"; if(vein===undefined) vein=true;
+  var s='<svg width="'+size+'" height="'+size+'" viewBox="-40 -40 80 80" aria-hidden="true"><path d="M2 4 C 6 18 12 28 22 36" fill="none" stroke="'+(fill!=="none"?fill:"#d9b77a")+'" stroke-width="'+sw+'" stroke-linecap="round"/>';
+  [45,135,225,315].forEach(function(a){ s+='<g transform="rotate('+a+')"><path d="'+LEAF+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'" stroke-linejoin="round"/>'+(vein?'<path d="M0 -3 L0 -24" stroke="#d9b77a" stroke-width="'+(sw*0.6)+'" opacity=".7"/>':'')+'</g>'; });
+  return s+'</svg>';
+}
+function mini(size,fill,gap){ return clover(size,5,fill||"#d9b77a",false,gap||"#0e1834"); }
+
+// ---- content (klever_draft.md v4) ----
+var PERS={
+ surv:{n:"Выживальщик",h:'<i>Выживальщик</i>',look:"Деньги приходят и сразу закрывают то, что горит. Вы хорошо знаете, сколько стоит жизнь, и умеете растянуть последнюю тысячу. Будущее кажется туманным, поэтому все силы уходят на сегодня. Главный вопрос в голове: «Хватит ли мне?»",force:"Вы выдерживаете тяжёлые периоды и не рискуете зря.",leak:"Всё внимание уходит на нехватку, и денег на рост и капитал просто не остаётся в плане. Каждый месяц начинается с нуля."},
+ strek:{n:"Стрекоза",h:'<i>Стрекоза</i>',look:"Деньги приходят легко и так же легко уходят. Вы любите впечатления и свободу, а слово «бюджет» звучит как клетка. Жить хочется сейчас, и это понятно.",force:"Лёгкость, оптимизм, вы быстро восстанавливаетесь после трудностей.",leak:"У денег нет назначения. Они тратятся раньше, чем вы решите, сколько из них станет вашим капиталом."},
+ wait:{n:"Ждун",h:'<i>Ждун</i>',look:"Вы ждёте момента, когда станет можно. Закончится период, решит начальство, поможет партнёр, придёт сезон. Важные денежные решения часто принимает кто-то другой.",force:"Вы умеете доверять, принимать помощь и цените отношения.",leak:"Время. Пока вы ждёте, решения о ваших деньгах принимают обстоятельства, и далеко не всегда в вашу пользу."},
+ tired:{n:"Уставший добытчик",h:'Уставший <i>добытчик</i>',look:"Вы умеете зарабатывать и много работаете. Доход есть, а ощущения «достаточно» нет. Отдых берёте с ноутбуком, и кажется, что без вас всё остановится.",force:"Работоспособность, ответственность, настойчивость.",leak:"В цену дохода. Каждый следующий рубль стоит вам всё больше сил, а капитал растёт медленнее, чем усталость."},
+ pot:{n:"Нереализованный потенциал",h:'Нереализованный <i>потенциал</i>',look:"Вы чувствуете, что способны на гораздо большее. Идей и знаний хватает, а доход отстаёт от того, что вы про себя знаете. Это часто умные и сильные люди.",force:"Масштабное мышление и способность видеть возможности.",leak:"В разрыв между идеями и деньгами. Силы распределяются по многим направлениям, и ни одно не доходит до стабильного дохода."},
+ keeper:{n:"Хранитель безопасности",h:'Хранитель <i>безопасности</i>',look:"Финансовая база у вас уже есть. Вы дисциплинированы, осторожны и умеете сохранять. Главный вопрос: «Как не потерять?»",force:"Дисциплина и умение беречь созданное.",leak:"В неподвижность. Деньги лежат и спокойно теряют в цене, пока страх ошибки держит их на месте."},
+ arch:{n:"Архитектор финансовой свободы",h:'Архитектор <i>финансовой свободы</i>',look:"Вы думаете о капитале, активах и долгих целях. У денег есть назначение, решения принимаются спокойно.",force:"Системность и долгий горизонт.",leak:"Обычно в выбор следующего направления роста. Здесь важна точность: что усиливать дальше, чтобы система держалась и в кризис."}
+};
+var PORDER=["surv","wait","tired","pot","strek","keeper","arch"];
+var STEPS=[null,
+ {n:"Я",d:"Все деньги зависят только от вас: работаете, значит, есть; остановились, значит, нет. Запаса хватит меньше чем на месяц.",hold:"Весь доход сразу уходит в жизнь, и у денег нет своего места, где они могут остаться."},
+ {n:"Запас",d:"У вас есть подушка на несколько месяцев. Это уже опора под ногами, хотя пока небольшая.",hold:"Запас лежит одной суммой, у него нет цели и размера, и его легко потратить на «важное»."},
+ {n:"Опора",d:"Резерв на полгода и больше. Вы уже можете пережить трудный период.",hold:"Деньги сохраняются, но почти не работают. Для них не назначена доля роста."},
+ {n:"Выбор",d:"Резерв есть, и капитал уже приносит доход. Вы можете отказаться от невыгодного проекта или клиента, и это не страшно.",hold:"Доход от капитала пока покрывает только часть жизни, остальное снова держится на вашей работе."},
+ {n:"Свобода",d:"Доход от капитала покрывает ваши расходы. Работа становится выбором.",hold:"Устойчивость системы. Капитал может зависеть от одного инструмента, одной страны или одного человека."}
+];
+var LEAKS={
+ price:{n:"Утечка в цене",q:"«надо заслужить»",d:"Вы берёте за свою работу меньше, чем она стоит, и долго «доказываете» ценность, прежде чем поднять цену. Скидки, бонусы, работа сверху, просьбы «по-дружески». Это деньги, которые вы так и не взяли.",num:"Сколько за последний месяц вы сделали бесплатно или со скидкой. Обычно эта сумма удивляет."},
+ after:{n:"Утечка после прихода",q:"«я ещё заработаю»",d:"Деньги приходят, а себе остаётся слишком мало: новый проект, помощь близким, новое обучение. Всё созданное уходит в следующий круг, и капитал не копится.",num:"Сравните, сколько вы заработали за год и сколько из этого осталось у вас."},
+ power:{n:"Утечка в силах",q:"«всё на мне»",d:"Доход держится только на вас. Вы не просите помощи, не делегируете и не берёте то, что даётся легко. Рост оплачивается здоровьем, временем и близкими.",num:"Сколько денег в месяц уходит на то, чтобы прийти в себя: врачи, отдых, доставка, такси от усталости."},
+ still:{n:"Утечка в неподвижности",q:"«как бы не потерять»",d:"Накопления есть, но они не работают. Неподвижность кажется безопасной, а инфляция тем временем делает своё дело.",num:"Какая часть ваших денег не двигалась последние 12 месяцев."}
+};
+var LORDER=["price","after","power","still"];
+
+function o(b,f,x){ var r={b:b,f:f||""}; if(x) for(var k in x) r[k]=x[k]; return r; }
+var A={}; // answers
+var F=[
+ {t:"start"},
+ {t:"say",p:["Начнём с вашей точки старта.","Семь коротких вопросов о том, где вы сейчас с деньгами. Цифры нужны, чтобы результат начинался с вашей реальной ситуации. Их увижу только я."]},
+ {t:"opt",id:"a1",v:"kl_income",l:"Какой у вас сейчас *доход в месяц*, примерно?",o:[o("До 50 тыс. ₽"),o("50-80 тыс. ₽"),o("80-150 тыс. ₽"),o("150-300 тыс. ₽"),o("300-500 тыс. ₽"),o("Больше 500 тыс. ₽"),o("Пока нет дохода")]},
+ {t:"opt",id:"a2",v:"kl_stable",l:"Насколько *ровный* этот доход?",o:[o("Стабильно","Стабильно каждый месяц, примерно одна сумма."),o("Немного колеблется","Бывают месяцы лучше и хуже, разница небольшая."),o("Сильно скачет","Один месяц густо, другой пусто."),o("Не угадать","Не угадать: то 50, то 300.")]},
+ {t:"opt",id:"a3",v:"kl_reserve",l:"Если совсем перестать работать, на сколько месяцев вам *хватит денег?*",o:[o("Меньше месяца","",{r:1}),o("1-6 месяцев","От одного до шести месяцев.",{r:2}),o("Полгода и больше","",{r:3}),o("Живу на капитал","Мне хватит всегда: доход от капитала покрывает жизнь.",{r:4})]},
+ {t:"num",id:"a4",v:"kl_need",l:"Сколько вам нужно в месяц, чтобы жить так, как сейчас, *без потери качества жизни?*",h:"Напишите цифрой, примерно. Например: 180 000.",skip:"Не знаю точно"},
+ {t:"say",when:function(){return A.a4==="Не знаю точно"},p:["Ничего страшного, так у многих.","Эту цифру мы посчитаем вместе в первом задании, сразу после результата."]},
+ {t:"opt",id:"a5",v:"kl_capital",l:"Пользуетесь ли вы инструментами, которые *создают капитал?*",h:"Вклады, облигации, акции, фонды, недвижимость в аренду, доля в деле, накопительное страхование.",o:[o("Пока нет","",{c:1}),o("Только вклад","Только вклад или накопительный счёт.",{c:2}),o("Да, несколько","Да, несколько, доход от них пока небольшой.",{c:3}),o("Покрывают расходы","Да, и доход от них покрывает мои расходы.",{c:4})]},
+ {t:"text",id:"a5x",v:"kl_instruments",l:"Какие *именно?*",h:"Перечислите коротко, например: «вклад, квартира в аренду, доля в бизнесе».",when:function(){return /^(Только вклад|Да, несколько|Покрывают расходы)$/.test(A.a5||"")},req:function(){return A.a5==="Да, несколько"},skip:"Пропустить",ph:"Ваш ответ"},
+ {t:"opt",id:"a6",v:"kl_dependents",l:"Есть ли люди, которые *финансово зависят* от вас?",o:[o("Никто"),o("Дети"),o("Родители и другие"),o("И дети, и родители")]},
+ {t:"opt",id:"a7",v:"kl_decide",l:"Решения о своих деньгах вы *принимаете сами?*",o:[o("Решаю самостоятельно","Да, решение всегда за мной."),o("Советуюсь, решаю я","Советуюсь с близкими, решение за мной."),o("Решает кто-то другой","Обычно решает партнёр, семья или тот, кто разбирается."),o("Зависит от суммы","Мелкие траты решаю без совета, с крупными иду советоваться.")]},
+ {t:"text",id:"a7x",v:"kl_decide_who",l:"С кем вы советуетесь и *почему именно с этим человеком?*",when:function(){return A.a7==="Советуюсь, решаю я"},skip:"Пропустить",ph:"Ваш ответ"},
+ {t:"text",id:"a7y",v:"kl_decide_sum",l:"С какой суммы вы *идёте советоваться?*",when:function(){return A.a7==="Зависит от суммы"},skip:"Пропустить",ph:"Например: от 50 000"},
+ {t:"say",p:["Спасибо, точка старта есть.","Теперь пять вопросов о том, как вы живёте с деньгами."]},
+ {t:"opt",id:"q1",l:"Пришла крупная оплата, больше обычной. *Что вы делаете первым делом?*",o:[o("Закрываю дыры","Сначала долги, счета и всё, что давно горит.",{p:"surv"}),o("Радую себя","Покупаю то, о чём давно мечтаю, или еду отдохнуть. Это мои заработанные деньги.",{p:"strek"}),o("Вкладываю в работу","Курс, реклама, оборудование: всё, чтобы заработать ещё больше.",{p:"tired"}),o("Раскладываю по долям","Жизнь, резерв, капитал: у меня заранее решено, какая доля куда.",{p:"arch"})]},
+ {t:"opt",id:"q2",v:"kl_q2",l:"Вечер пятницы, вы думаете о деньгах. *Какая мысль приходит чаще всего?*",o:[o("Хватит ли до конца","Хватит ли до конца месяца.",{p:"surv"}),o("Как бы не потерять","Как сохранить то, что уже есть, и ничего не потерять.",{p:"keeper"}),o("Могу больше, но где","Могу гораздо больше, только непонятно, где это «больше».",{p:"pot"}),o("Скоро всё наладится","Скоро всё наладится: вот закончится этот период, и тогда.",{p:"wait"})]},
+ {t:"opt",id:"q3",l:"Друг предлагает вложиться в свой проект и обещает хороший доход. *Ваши действия?*",o:[o("Откажусь, страшно","Откажусь. Лучше синица в руках, рисковать накопленным не хочу.",{p:"keeper"}),o("Вложусь, интересно","Вложусь. Звучит интересно, а вдруг выстрелит.",{p:"strek"}),o("Сделаю, как скажут","Спрошу супруга, друга или того, кто разбирается, и сделаю, как он скажет.",{p:"wait"}),o("Сверю с планом","Посмотрю цифры и риски и проверю, есть ли у меня доля под такие вложения.",{p:"arch"})]},
+ {t:"opt",id:"q4",l:"Как обычно выглядит *ваша рабочая неделя?*",o:[o("Работаю на износ","Без выходных, на пределе. Если остановлюсь, всё встанет.",{p:"tired"}),o("Идеи есть, денег нет","Идей и планов много, а до денег доходит мало.",{p:"pot"}),o("От оплаты до оплаты","Живу от одной оплаты до другой, каждая неделя как первая.",{p:"surv"}),o("Жду удачного момента","Жду, когда придут клиенты, начнётся сезон, решит начальство. Сейчас всё равно не время.",{p:"wait"})]},
+ {t:"opt",id:"q5",l:"Отпуск. *Как вы его планируете?*",o:[o("Еду, когда захочу","Захотелось, еду. Деньги найдутся, в крайнем случае с кредитки.",{p:"strek"}),o("Беру ноутбук с собой","Отдыхаю и работаю, без меня всё остановится.",{p:"tired"}),o("Запас не трогаю","Еду, только если накопления не уменьшатся. Отложенное не трогаю.",{p:"keeper"}),o("Отпуск в бюджете","Деньги на отдых заложены заранее, и это не мешает капиталу расти.",{p:"arch"})]},
+ {t:"say",p:["Спасибо, что честно. Картина уже складывается.","Последний блок о том, что происходит внутри, когда дело касается денег: когда надо назвать цену, принять помощь, оставить деньги себе. Здесь будет пара вопросов, на которые лучше ответить своими словами. Здесь прячется самое интересное."]},
+ {t:"text",id:"w1",v:"kl_win",l:"Ваш *самый большой заработок*",h:"Опишите ситуацию, в которой вы заработали больше всего денег. Что это было и что к этому привело? Два-три предложения.",skip:"Пропустить",ph:"Ваш ответ"},
+ {t:"say",when:function(){return A.w1&&A.w1!=="Пропустить"},p:["Это важно.","То, что уже сработало, надёжнее любой новой идеи."]},
+ {t:"opt",id:"q6",v:"kl_q6",l:"Где сейчас *эти деньги?*",own:true,o:[o("Ушли в новое","Вложены в новый проект, обучение, технику. Или ушли на помощь близким.",{k:"after"}),o("Лежат нетронутые","Лежат на карте или вкладе. Трогать страшно.",{k:"still"}),o("На себя не хватило","Разошлись на всех и на всё. До себя очередь так и не дошла.",{k:"price"}),o("Ушли на отдых","Ушли на то, чтобы прийти в себя после этого периода: врачи, отдых, доставка, такси, потому что сил не было.",{k:"power"}),o("Свой вариант","Напишите, куда ушли эти деньги.",{own:1})]},
+ {t:"opt",id:"q7",v:"kl_q7",l:"Нужно назвать цену за свою работу или попросить прибавку. *Что вы делаете?*",o:[o("Даю скидку заранее","Называю ниже, чем планирую. Сначала покажу, чего стою, подниму потом.",{k:"price"}),o("Беру больше работы","Цену не трогаю. Чтобы заработать больше, беру ещё клиентов и тяну всё на себе.",{k:"power"}),o("Боюсь спугнуть","Оставляю как есть: вдруг клиент уйдёт, и останусь ни с чем.",{k:"still"}),o("Цена не главное","Называю, не задумываясь. Деньги приходят и уходят, ещё заработаю.",{k:"after"})]},
+ {t:"text",id:"w2",v:"kl_case",l:"Ваш *случай*",quote:true,h:"Вспомните последний раз, когда так и было. Что произошло, что вы решили и чем закончилось? Два-три предложения.",ph:"Например: «Предложили проект, соглашаюсь, про оплату не спрашиваю. А потом…»",skip:"Пропустить"},
+ {t:"say",when:function(){return A.w2&&A.w2!=="Пропустить"},p:["Спасибо.","Такие случаи и показывают, как работает ваш контур."]},
+ {t:"opt",id:"q8",l:"Знакомый предлагает помощь: привести клиентов, сделать что-то за вас, просто подарить. *Ваша первая реакция?*",o:[o("Спасибо, справлюсь","Спасибо, справлюсь. Не люблю быть в долгу.",{k:"power"}),o("А чем я отплачу?","Сразу думаю, чем отплатить, иначе неловко брать.",{k:"price"}),o("Где подвох?","Насторожусь. Просто так ничего не бывает.",{k:"still"}),o("Отдарюсь с лихвой","Приму и тут же отдам больше: подарок, скидку, работу бесплатно.",{k:"after"})]},
+ {t:"opt",id:"q9",l:"На счету есть деньги, которые ближайшие месяцы не нужны. *Что вы чувствуете?*",o:[o("Надо пристроить","Им срочно нужно применение: вложить в дело, купить нужное, помочь кому-то.",{k:"after"}),o("Пусть лежат","Пусть лежат. Так спокойнее, лишь бы не потерять.",{k:"still"}),o("Как-то неловко","Немного неловко, будто это не совсем мои деньги или их слишком много для меня.",{k:"price"}),o("Это мой тыл","Это на случай, если всё рухнет. Надеяться мне не на кого.",{k:"power"})]},
+ {t:"text",id:"w3",v:"kl_loss",l:"Самая большая *потеря*",h:"Были ли ситуации, когда вы теряли деньги? Опишите самую большую потерю: что случилось и что, по-вашему, к этому привело.",skip:"Пропустить",skip2:"Не было",ph:"Ваш ответ"},
+ {t:"say",when:function(){return A.w3&&A.w3!=="Пропустить"&&A.w3!=="Не было"},p:["Спасибо, что поделились.","Это непростой вопрос."]},
+ {t:"calc"},
+ {t:"result"},
+ {t:"task"},
+ {t:"done"}
+];
+function isQ(n){return n.t==="opt"||n.t==="num"||n.t==="text"}
+function vis(n){return !n.when||n.when()}
+
+// ---- state ----
+var KEY="klever_v1_"+(CID||"nocid");
+var st={i:0,a:{},res:null,diagSent:false,taskSent:false,t1:{}};
+try{var sv=JSON.parse(localStorage.getItem(KEY)||"null"); if(sv&&sv.a){st=sv;}}catch(e){}
+A=st.a;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+
+var app=document.getElementById("app");
+function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function hl(s){return esc(s).replace(/\*([^*]+)\*/g,'<i class="gold">$1</i>')}
+function idx(t){for(var k=0;k<F.length;k++) if(F[k].t===t) return k; return 0;}
+function optOf(n,b){for(var k=0;k<n.o.length;k++) if(n.o[k].b===b) return n.o[k]; return null;}
+function node(id){for(var k=0;k<F.length;k++) if(F[k].id===id) return F[k]; return null;}
+
+// ---- scoring (section 5) ----
+function score(){
+  var ps={},ls={}; PORDER.forEach(function(k){ps[k]=0}); LORDER.forEach(function(k){ls[k]=0});
+  ["q1","q2","q3","q4","q5"].forEach(function(id){var x=optOf(node(id),A[id]); if(x&&x.p) ps[x.p]++;});
+  ["q6","q7","q8","q9"].forEach(function(id){var x=optOf(node(id),A[id]); if(x&&x.k) ls[x.k]++;});
+  var max=0; PORDER.forEach(function(k){if(ps[k]>max) max=ps[k]});
+  var pk; if(max<=1){ var q2=optOf(node("q2"),A.q2); pk=q2?q2.p:"surv"; }
+  else { for(var j=0;j<PORDER.length;j++) if(ps[PORDER[j]]===max){pk=PORDER[j];break;} }
+  var lmax=0; LORDER.forEach(function(k){if(ls[k]>lmax) lmax=ls[k]});
+  var tied=LORDER.filter(function(k){return ls[k]===lmax});
+  var q7=optOf(node("q7"),A.q7), lk;
+  if(tied.length>1&&q7&&tied.indexOf(q7.k)>=0) lk=q7.k; else lk=tied[0];
+  var r=(optOf(node("a3"),A.a3)||{}).r||1, c=(optOf(node("a5"),A.a5)||{}).c||1, step;
+  if(r===4||c===4) step=5; else if(c===3&&r===3) step=4; else if(r===3) step=3; else if(r===2) step=2; else step=1;
+  return {p:pk,l:lk,s:step,ps:ps,ls:ls};
+}
+
+// ---- send ----
+function full(id){var n=node(id); var x=n&&n.o?optOf(n,A[id]):null; return x&&x.f?x.f:(A[id]||"");}
+function answersText(){
+  var out=[];
+  F.forEach(function(n){ if(!isQ(n)||!vis(n)||A[n.id]===undefined) return;
+    var v=A[n.id]; if(n.own&&A.q6==="Свой вариант") v="Свой вариант: "+(A.q6_own||"");
+    out.push(n.l.replace(/\*/g,"")+" → "+v); });
+  return out.join("\n");
+}
+function post(url,p){
+  if(!url||url.indexOf("__")===0) return Promise.resolve();
+  return fetch(url,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(p)}).then(function(r){if(!r.ok) throw new Error("http "+r.status);});
+}
+function sheet(row){ if(TEST||!GS) return; try{fetch(GS,{method:"POST",mode:"no-cors",body:JSON.stringify(row)})}catch(e){} }
+function base(ev){return {clientId:CID||null,src:"klever",event:ev,test:TEST?1:0,ts:new Date().toISOString(),tg_id:U.id||null,tg_username:U.username||null,kl_name:NAME}}
+function diagPayload(){
+  var r=st.res, p=base("diag");
+  p.kl_persona=PERS[r.p].n; p.kl_persona_code=r.p; p.kl_step=String(r.s); p.kl_step_name="Деньги = "+STEPS[r.s].n;
+  p.kl_leak=LEAKS[r.l].n; p.kl_leak_code=r.l;
+  p.tag_persona="kl_t_"+r.p; p.tag_step="kl_l"+r.s; p.tag_leak="kl_u_"+r.l;
+  p.kl_income=A.a1||""; p.kl_stable=full("a2"); p.kl_reserve=full("a3")||A.a3||""; p.kl_need=A.a4||"";
+  p.kl_capital=full("a5"); p.kl_instruments=A.a5x||""; p.kl_dependents=A.a6||""; p.kl_decide=full("a7");
+  p.kl_decide_who=A.a7x||""; p.kl_decide_sum=A.a7y||""; p.kl_q2=full("q2");
+  p.kl_q6=A.q6==="Свой вариант"?"Свой вариант":full("q6"); p.kl_q6_own=A.q6_own||""; p.kl_q7=full("q7");
+  p.kl_win=A.w1||""; p.kl_case=A.w2||""; p.kl_loss=A.w3||"";
+  p.kl_scores="персонаж "+PORDER.map(function(k){return k+":"+r.ps[k]}).join(" ")+"; утечка "+LORDER.map(function(k){return k+":"+r.ls[k]}).join(" ");
+  p.kl_answers=answersText();
+  return p;
+}
+function sendDiag(){
+  if(st.diagSent) return;
+  var p=diagPayload();
+  var row={form:"КЛЕВЕР"}; for(var k in p) row[k]=p[k]; sheet(row);
+  post(HOOK_DIAG,p).then(function(){st.diagSent=true;save();}).catch(function(){ setTimeout(function(){ post(HOOK_DIAG,p).then(function(){st.diagSent=true;save();}).catch(function(){}); },4000); });
+}
+
+// ---- render ----
+function header(right){return '<div class="top"><b>КЛЕВЕР</b>'+(right||"")+'</div>';}
+function counter(){
+  var total=0,cur=0;
+  F.forEach(function(n,k){ if(isQ(n)&&vis(n)){ total++; if(k<=st.i) cur++; } });
+  return {cur:cur,total:total};
+}
+function prev(){ for(var k=st.i-1;k>0;k--){ var n=F[k]; if(vis(n)&&n.t!=="calc") return k; } return 0; }
+function next(){ for(var k=st.i+1;k<F.length;k++){ if(vis(F[k])) return k; } return F.length-1; }
+function go(k){ st.i=k; save(); render(); window.scrollTo(0,0); }
+
+function render(){
+  var n=F[st.i], h="";
+  if(n.t==="start") h=rStart();
+  else if(n.t==="say") h=rSay(n);
+  else if(isQ(n)) h=rQ(n);
+  else if(n.t==="calc") h=rCalc();
+  else if(n.t==="result") h=rResult();
+  else if(n.t==="task") h=rTask();
+  else if(n.t==="done") h=rDone();
+  app.innerHTML=h;
+  bind(n);
+}
+function rStart(){
+  return header()+'<div class="scr" style="text-align:center">'+
+   '<div style="padding-top:14px"><div class="halo">'+clover(72)+'</div></div>'+
+   '<div class="eyebrow" style="margin-top:24px">Бесплатно · 8-10 минут</div>'+
+   '<h1 class="serif">Диагностика<br>вашего <i class="gold">финансового<br>состояния</i></h1>'+
+   '<div class="rule"></div>'+
+   '<p class="lead">В конце: ваш персонаж в отношениях с деньгами, ступень финансовой свободы, главная утечка и шаг на сегодня</p>'+
+   '<div class="card author" style="text-align:left"><img src="'+LAR+'" alt=""><div>Автор метода <b>Лариса Тернер</b>, психотерапевт с 27-летним стажем и финансовый консультант с 7-летним практическим опытом</div></div>'+
+   '<p class="small" style="margin-top:14px">Правильных ответов здесь нет. Выбирайте то, что бывает с вами на самом деле, тогда и результат будет про вас.</p>'+
+   '<div class="foot"><button class="btn" id="go">Начать</button></div></div>';
+}
+function rSay(n){
+  return header()+'<div class="scr"><div class="say"><div>'+clover(46,2)+'</div>'+n.p.map(function(x){return '<p>'+esc(x)+'</p>'}).join("")+'</div>'+
+   '<div class="foot"><button class="btn" id="go">Дальше</button></div></div>';
+}
+function qhead(){
+  var c=counter(), bars="";
+  for(var k=0;k<c.total;k++) bars+='<span'+(k<c.cur?' class="on"':'')+'></span>';
+  return '<div class="qtop"><button class="back" id="back"><svg width="9" height="15" viewBox="0 0 9 15"><path d="M8 1L1.5 7.5L8 14" fill="none" stroke="#9aa6c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Назад</button>'+
+    '<div class="cnt"><b>'+c.cur+'</b> из '+c.total+'</div></div><div class="bar">'+bars+'</div>';
+}
+function rQ(n){
+  var h=header()+'<div class="scr">'+qhead()+'<h2 class="serif">'+hl(n.l)+'</h2>';
+  if(n.h&&n.t!=="text") h+='<p class="note">'+esc(n.h)+'</p>';
+  if(n.t==="opt"){
+    h+='<p class="note">Выберите один вариант</p><div class="opts">';
+    n.o.forEach(function(x,k){ h+='<button type="button" class="opt'+(A[n.id]===x.b?' on':'')+'" data-k="'+k+'"><span class="dot"></span><span class="tx"><b>'+esc(x.b)+'</b>'+(x.f?'<small>'+esc(x.f)+'</small>':'')+'</span></button>'; });
+    h+='</div>';
+    if(n.own) h+='<div class="own" id="ownw"'+(A.q6==="Свой вариант"?'':' hidden')+'><textarea id="own" placeholder="Напишите, куда ушли эти деньги" style="min-height:96px">'+esc(A.q6_own||"")+'</textarea></div>';
+    h+='<div id="errw"></div>';
+    h+='<div class="foot">'+(n.own?'<button class="btn" id="ownnext"'+(A.q6==="Свой вариант"?'':' hidden')+'>Дальше</button>':'')+'<div class="mini-clover">'+clover(26,2.4)+'</div></div>';
+  } else if(n.t==="num"){
+    var v=A[n.id]&&A[n.id]!==n.skip?A[n.id]:"";
+    h+='<div class="field"><input id="inp" inputmode="numeric" placeholder="Например: 180 000" value="'+esc(v)+'"></div><div id="errw"></div>'+
+      '<div class="foot"><button class="btn" id="go">Дальше</button><button class="btn2" id="skip">'+esc(n.skip)+'</button></div>';
+  } else {
+    if(n.quote) h+='<div class="quote">Один из ваших ответов: «'+esc(full("q7"))+'»</div>';
+    if(n.h) h+='<p class="note" style="font-size:15px;color:#c9d1e6">'+esc(n.h)+'</p>';
+    var tv=A[n.id]&&A[n.id]!==n.skip&&A[n.id]!==n.skip2?A[n.id]:"";
+    h+='<div class="field"><textarea id="inp" placeholder="'+esc(n.ph||"Ваш ответ")+'">'+esc(tv)+'</textarea></div><div id="errw"></div>'+
+      '<div class="foot"><button class="btn" id="go">Дальше</button>'+
+      (n.skip2?'<button class="btn2" id="skip2">'+esc(n.skip2)+'</button>':'')+
+      ((n.skip&&!(n.req&&n.req()))?'<button class="btn2" id="skip">'+esc(n.skip)+'</button>':'')+'</div>';
+  }
+  return h+'</div>';
+}
+function rCalc(){
+  return header()+'<div class="scr"><div class="say"><div><span class="spin">'+clover(64,1.8)+'</span></div><p>Готово.</p><p>Собираю ваш результат: персонажа в отношениях с деньгами, ступень финансовой свободы и место, где утекают деньги.</p></div></div>';
+}
+function avatar(){
+  var ini=NAME?esc(NAME.charAt(0).toUpperCase()):clover(44,2.2);
+  if(PHOTO) return '<div class="ava"><div><img src="'+esc(PHOTO)+'" alt="" onerror="this.parentNode.innerHTML=\''+(NAME?ini:'')+'\'"></div></div>';
+  return '<div class="ava"><div>'+ini+'</div></div>';
+}
+function leavesRow(){
+  return '<div class="leaves"><div class="l">'+mini(18)+'<span><b class="gold" style="font-size:17px">0</b> из 50 листиков</span></div><small>+10 за полный ответ</small></div><div class="track"><div></div></div>';
+}
+function rResult(){
+  var r=st.res, P1=PERS[r.p], S=STEPS[r.s], L=LEAKS[r.l], lv="";
+  for(var k=5;k>=1;k--) lv+='<div class="lv'+(k===r.s?' cur':'')+'"><span class="n">'+k+'</span><span>Деньги = '+STEPS[k].n+'</span>'+(k===r.s?'<span class="you">вы здесь</span>':'')+'</div>';
+  return header()+'<div class="scr">'+
+   '<div class="card who">'+avatar()+'<div>'+(NAME?'<div class="pname">'+esc(NAME)+'</div>':'')+
+   '<div class="eyebrow" style="margin-top:'+(NAME?10:0)+'px;font-size:10px">Ваш персонаж в отношениях с деньгами</div><div class="serif persona">'+P1.h+'</div></div></div>'+
+   '<div class="eyebrow" style="margin-top:22px">Ваша ступень финансовой свободы</div><div class="ladder">'+lv+'</div>'+
+   '<div class="card leak"><div class="eyebrow" style="font-size:10px">Главная утечка</div><div style="font-size:15px;line-height:1.4;margin-top:5px">'+esc(L.n)+' <span style="color:var(--muted)">'+esc(L.q)+'</span></div></div>'+
+   leavesRow()+
+   '<div class="sect"><div class="eyebrow">Ваш персонаж</div><h3>'+esc(P1.n)+'</h3><p>'+esc(P1.look)+'</p><p><b>Ваша сила:</b> '+esc(P1.force)+'</p><p><b>Где утекают деньги:</b> '+esc(P1.leak)+'</p></div>'+
+   '<div class="sect"><div class="eyebrow">Ваша ступень</div><h3>Деньги = '+esc(S.n)+'</h3><p>'+esc(S.d)+'</p><p><b>Что держит на этой ступени:</b> '+esc(S.hold)+'</p></div>'+
+   '<div class="sect"><div class="eyebrow">Главная утечка</div><h3>'+esc(L.n)+' '+esc(L.q)+'</h3><p>'+esc(L.d)+'</p><p><b>Где видно на цифрах:</b> '+esc(L.num)+'</p></div>'+
+   '<div class="sect"><p>За каждое задание следующих 5 дней вы получаете листики клевера: за полный ответ 10, за короткий 5. 1 листик = 100 ₽, а <b>50 листиков можно обменять на консультацию со мной</b>.</p></div>'+
+   '<div class="sticky"><button class="btn" id="go">Мой шаг на сегодня</button></div></div>';
+}
+function rTask(){
+  var t=st.t1||{}, need=t.need!==undefined?t.need:(A.a4&&A.a4!=="Не знаю точно"?A.a4:"");
+  return header('<span class="lv-count">'+mini(16)+'<span class="gold">0</span></span>')+'<div class="scr">'+
+   '<div class="eyebrow" style="margin-top:8px">День 1 из 5 · Точка А · 5 минут</div>'+
+   '<h2 class="serif" style="margin-top:12px;font-size:30px;line-height:1.2">Ваш шаг <i class="gold">на сегодня</i></h2>'+
+   '<div class="card tcard"><div class="eyebrow" style="font-size:10px">Задание</div><div style="font-size:15.5px;margin-top:10px">Посчитайте три цифры:</div><ol>'+
+   '<li>Средний доход в месяц за последние 6 месяцев, а лучше за 12.</li><li>Средние расходы в месяц за тот же срок.</li><li>Сумму в месяц, которая нужна, чтобы сохранить ваш нынешний уровень жизни.</li></ol>'+
+   '<p>Банковское приложение и выписки помогут. Напишите три цифры и одну мысль: что удивило.</p></div>'+
+   '<div class="num"><div><label for="t1i">1. Средний доход в месяц</label><input id="t1i" inputmode="numeric" placeholder="Например: 150 000" value="'+esc(t.inc||"")+'"></div>'+
+   '<div><label for="t1s">2. Средние расходы в месяц</label><input id="t1s" inputmode="numeric" placeholder="Например: 130 000" value="'+esc(t.spend||"")+'"></div>'+
+   '<div><label for="t1n">3. Нужно в месяц для нынешнего уровня жизни</label><input id="t1n" inputmode="numeric" placeholder="Например: 180 000" value="'+esc(need)+'"></div>'+
+   '<div><label for="t1t">Что удивило</label><textarea id="t1t" style="min-height:96px" placeholder="Одна мысль: что удивило, когда считали">'+esc(t.note||"")+'</textarea></div></div>'+
+   '<div id="errw"></div>'+
+   '<div class="foot"><button class="btn" id="go">Отправить и получить +10 '+mini(20,"#14203f","#dcb878")+'</button>'+
+   '<p class="small">Короткий ответ тоже засчитывается: одна цифра или одна мысль дают +5.</p>'+
+   '<p class="small">Консультация с Ларисой: <b>5 000 ₽</b> или <b>50 листиков</b></p></div></div>';
+}
+function rDone(){
+  return header()+'<div class="scr"><div class="say"><div class="halo" style="margin:0 auto">'+clover(64)+'</div>'+
+   '<p>Спасибо'+(NAME?', '+esc(NAME):'')+'!</p><p>Ваши цифры у меня. Я прочитаю ответ и начислю листики. Следующий шаг уже ждёт вас в боте.</p></div>'+
+   '<div class="foot"><button class="btn" id="go">Вернуться в бот</button><button class="btn2" id="again">Посмотреть мой результат</button></div></div>';
+}
+
+function err(msg){ var w=document.getElementById("errw"); if(w){ w.innerHTML='<div class="err">'+esc(msg)+'</div>'; try{w.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){} } }
+function bind(n){
+  var g=document.getElementById("go"), b=document.getElementById("back");
+  if(b) b.onclick=function(){go(prev())};
+  if(n.t==="start"||n.t==="say"){ g.onclick=function(){go(next())}; return; }
+  if(n.t==="opt"){
+    app.querySelectorAll(".opt").forEach(function(el){ el.onclick=function(){
+      var x=n.o[+el.dataset.k]; A[n.id]=x.b; save();
+      app.querySelectorAll(".opt").forEach(function(e){e.classList.toggle("on",e===el)});
+      if(n.own){ var w=document.getElementById("ownw"), on=document.getElementById("ownnext"); var isOwn=!!x.own; w.hidden=!isOwn; on.hidden=!isOwn; if(isOwn){document.getElementById("own").focus();return;} }
+      setTimeout(function(){go(next())},260);
+    }; });
+    if(n.own){
+      var ta=document.getElementById("own");
+      ta.oninput=function(){A.q6_own=ta.value;save();};
+      document.getElementById("ownnext").onclick=function(){ if(!(A.q6_own||"").trim()){err("Напишите пару слов, куда ушли эти деньги");return;} go(next()); };
+    }
+    return;
+  }
+  if(n.t==="num"||n.t==="text"){
+    var inp=document.getElementById("inp");
+    g.onclick=function(){
+      var v=inp.value.trim();
+      if(!v){ err(n.t==="num"?"Напишите сумму цифрой или нажмите «"+n.skip+"»":"Напишите хотя бы пару слов"+(n.req&&n.req()?"":", или нажмите «Пропустить»")); return; }
+      if(n.t==="num"&&!/\d/.test(v)){ err("Напишите сумму цифрой, например: 180 000"); return; }
+      A[n.id]=v; save(); go(next());
+    };
+    var s=document.getElementById("skip"); if(s) s.onclick=function(){A[n.id]=n.skip;save();go(next())};
+    var s2=document.getElementById("skip2"); if(s2) s2.onclick=function(){A[n.id]=n.skip2;save();go(next())};
+    return;
+  }
+  if(n.t==="calc"){
+    st.res=score(); save(); sendDiag();
+    setTimeout(function(){ if(F[st.i].t==="calc") go(idx("result")); },2200);
+    return;
+  }
+  if(n.t==="result"){ if(!st.diagSent) sendDiag(); g.onclick=function(){go(idx("task"))}; return; }
+  if(n.t==="task"){
+    var ids={inc:"t1i",spend:"t1s",need:"t1n",note:"t1t"};
+    Object.keys(ids).forEach(function(k){ var el=document.getElementById(ids[k]); el.oninput=function(){st.t1=st.t1||{}; st.t1[k]=el.value; save();}; });
+    g.onclick=function(){
+      var t={}; Object.keys(ids).forEach(function(k){t[k]=document.getElementById(ids[k]).value.trim()});
+      if(!t.inc&&!t.spend&&!t.need&&!t.note){ err("Напишите хотя бы одну цифру или одну мысль"); return; }
+      st.t1=t; save();
+      var p=base("task1"); p.kl_t1_income=t.inc; p.kl_t1_spend=t.spend; p.kl_t1_need=t.need; p.kl_t1_note=t.note;
+      p.kl_task1="Доход в месяц: "+(t.inc||"нет")+"\nРасходы в месяц: "+(t.spend||"нет")+"\nНужно в месяц: "+(t.need||"нет")+"\nЧто удивило: "+(t.note||"нет");
+      if(st.res){ p.kl_persona=PERS[st.res.p].n; p.kl_step=String(st.res.s); p.kl_leak=LEAKS[st.res.l].n; }
+      var row={form:"КЛЕВЕР задание 1"}; for(var k in p) row[k]=p[k]; sheet(row);
+      g.disabled=true; g.textContent="Отправляю…";
+      if(!st.diagSent) sendDiag();
+      post(HOOK_TASK,p).then(function(){ st.taskSent=true; save(); go(idx("done")); })
+      .catch(function(){ g.disabled=false; g.textContent="Отправить ещё раз"; err("Не получилось отправить. Проверьте интернет и нажмите ещё раз, ответы сохранены."); });
+    };
+    return;
+  }
+  if(n.t==="done"){
+    g.onclick=function(){ if(TG&&TG.initData){ try{TG.close();return;}catch(e){} } location.href=BOT; };
+    document.getElementById("again").onclick=function(){go(idx("result"))};
+  }
+}
+
+// resume: finished parts reopen on their screen
+if(st.taskSent) st.i=idx("done");
+else if(st.res&&st.i<idx("result")) st.i=idx("result");
+if(st.i>=F.length) st.i=0;
+render();
+})();
+</script>
+</body>
+</html>
