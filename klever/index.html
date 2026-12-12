@@ -163,10 +163,10 @@ var STEPS=[null,
  {n:"Свобода",d:"Доход от капитала покрывает ваши расходы. Работа становится выбором.",hold:"Устойчивость системы. Капитал может зависеть от одного инструмента, одной страны или одного человека."}
 ];
 var LEAKS={
- price:{n:"Утечка в цене",q:"«надо заслужить»",d:"Вы берёте за свою работу меньше, чем она стоит, и долго «доказываете» ценность, прежде чем поднять цену. Скидки, бонусы, работа сверху, просьбы «по-дружески». Это деньги, которые вы так и не взяли.",num:"Сколько за последний месяц вы сделали бесплатно или со скидкой. Обычно эта сумма удивляет."},
- after:{n:"Утечка после прихода",q:"«я ещё заработаю»",d:"Деньги приходят, а себе остаётся слишком мало: новый проект, помощь близким, новое обучение. Всё созданное уходит в следующий круг, и капитал не копится.",num:"Сравните, сколько вы заработали за год и сколько из этого осталось у вас."},
- power:{n:"Утечка в силах",q:"«всё на мне»",d:"Доход держится только на вас. Вы не просите помощи, не делегируете и не берёте то, что даётся легко. Рост оплачивается здоровьем, временем и близкими.",num:"Сколько денег в месяц уходит на то, чтобы прийти в себя: врачи, отдых, доставка, такси от усталости."},
- still:{n:"Утечка в неподвижности",q:"«как бы не потерять»",d:"Накопления есть, но они не работают. Неподвижность кажется безопасной, а инфляция тем временем делает своё дело.",num:"Какая часть ваших денег не двигалась последние 12 месяцев."}
+ price:{n:"Утечка в цене",t:"вы берёте за работу меньше, чем она стоит",q:"«надо заслужить»",d:"Вы берёте за свою работу меньше, чем она стоит, и долго «доказываете» ценность, прежде чем поднять цену. Скидки, бонусы, работа сверху, просьбы «по-дружески». Это деньги, которые вы так и не взяли.",num:"Сколько за последний месяц вы сделали бесплатно или со скидкой. Обычно эта сумма удивляет."},
+ after:{n:"Утечка после прихода",t:"деньги уходят сразу после прихода",q:"«я ещё заработаю»",d:"Деньги приходят, а себе остаётся слишком мало: новый проект, помощь близким, новое обучение. Всё созданное уходит в следующий круг, и капитал не копится.",num:"Сравните, сколько вы заработали за год и сколько из этого осталось у вас."},
+ power:{n:"Утечка в силах",t:"силы уходят на всё, кроме роста дохода",q:"«всё на мне»",d:"Доход держится только на вас. Вы не просите помощи, не делегируете и не берёте то, что даётся легко. Рост оплачивается здоровьем, временем и близкими.",num:"Сколько денег в месяц уходит на то, чтобы прийти в себя: врачи, отдых, доставка, такси от усталости."},
+ still:{n:"Утечка в неподвижности",t:"деньги лежат и не работают",q:"«как бы не потерять»",d:"Накопления есть, но они не работают. Неподвижность кажется безопасной, а инфляция тем временем делает своё дело.",num:"Какая часть ваших денег не двигалась последние 12 месяцев."}
 };
 var LORDER=["price","after","power","still"];
 
@@ -260,7 +260,7 @@ function base(ev){return {clientId:CID||null,src:"klever",event:ev,test:TEST?1:0
 function diagPayload(){
   var r=st.res, p=base("diag");
   p.kl_persona=PERS[r.p].n; p.kl_persona_code=r.p; p.kl_step=String(r.s); p.kl_step_name="Деньги = "+STEPS[r.s].n;
-  p.kl_leak=LEAKS[r.l].n; p.kl_leak_code=r.l;
+  p.kl_leak=LEAKS[r.l].t; p.kl_leak_code=r.l;
   p.tag_persona="kl_t_"+r.p; p.tag_step="kl_l"+r.s; p.tag_leak="kl_u_"+r.l;
   p.kl_income=A.a1||""; p.kl_stable=full("a2"); p.kl_reserve=full("a3")||A.a3||""; p.kl_need=A.a4||"";
   p.kl_capital=full("a5"); p.kl_instruments=A.a5x||""; p.kl_dependents=A.a6||""; p.kl_decide=full("a7");
@@ -359,17 +359,18 @@ function leavesRow(){
   return '<div class="leaves"><div class="l">'+mini(18)+'<span><b class="gold" style="font-size:17px">0</b> из 50 листиков</span></div><small>+10 за полный ответ</small></div><div class="track"><div></div></div>';
 }
 function rResult(){
+  function cap(x){return x.charAt(0).toUpperCase()+x.slice(1)}
   var r=st.res, P1=PERS[r.p], S=STEPS[r.s], L=LEAKS[r.l], lv="";
   for(var k=5;k>=1;k--) lv+='<div class="lv'+(k===r.s?' cur':'')+'"><span class="n">'+k+'</span><span>Деньги = '+STEPS[k].n+'</span>'+(k===r.s?'<span class="you">вы здесь</span>':'')+'</div>';
   return header()+'<div class="scr">'+
    '<div class="card who">'+avatar()+'<div>'+(NAME?'<div class="pname">'+esc(NAME)+'</div>':'')+
    '<div class="eyebrow" style="margin-top:'+(NAME?10:0)+'px;font-size:10px">Ваш персонаж в отношениях с деньгами</div><div class="serif persona">'+P1.h+'</div></div></div>'+
    '<div class="eyebrow" style="margin-top:22px">Ваша ступень финансовой свободы</div><div class="ladder">'+lv+'</div>'+
-   '<div class="card leak"><div class="eyebrow" style="font-size:10px">Главная утечка</div><div style="font-size:15px;line-height:1.4;margin-top:5px">'+esc(L.n)+' <span style="color:var(--muted)">'+esc(L.q)+'</span></div></div>'+
+   '<div class="card leak"><div class="eyebrow" style="font-size:10px">Главная утечка</div><div style="font-size:15px;line-height:1.4;margin-top:5px">'+esc(cap(L.t))+'</div></div>'+
    leavesRow()+
    '<div class="sect"><div class="eyebrow">Ваш персонаж</div><h3>'+esc(P1.n)+'</h3><p>'+esc(P1.look)+'</p><p><b>Ваша сила:</b> '+esc(P1.force)+'</p><p><b>Где утекают деньги:</b> '+esc(P1.leak)+'</p></div>'+
    '<div class="sect"><div class="eyebrow">Ваша ступень</div><h3>Деньги = '+esc(S.n)+'</h3><p>'+esc(S.d)+'</p><p><b>Что держит на этой ступени:</b> '+esc(S.hold)+'</p></div>'+
-   '<div class="sect"><div class="eyebrow">Главная утечка</div><h3>'+esc(L.n)+' '+esc(L.q)+'</h3><p>'+esc(L.d)+'</p><p><b>Где видно на цифрах:</b> '+esc(L.num)+'</p></div>'+
+   '<div class="sect"><div class="eyebrow">Главная утечка</div><h3>'+esc(cap(L.t))+'</h3><p>'+esc(L.d)+'</p><p><b>Где видно на цифрах:</b> '+esc(L.num)+'</p></div>'+
    '<div class="sect"><p>За каждое задание следующих 5 дней вы получаете листики клевера: за полный ответ 10, за короткий 5. 1 листик = 100 ₽, а <b>50 листиков можно обменять на консультацию со мной</b>.</p></div>'+
    '<div class="sticky"><button class="btn" id="go">Мой шаг на сегодня</button></div></div>';
 }
@@ -442,7 +443,7 @@ function bind(n){
       st.t1=t; save();
       var p=base("task1"); p.kl_t1_income=t.inc; p.kl_t1_spend=t.spend; p.kl_t1_need=t.need; p.kl_t1_note=t.note;
       p.kl_task1="Доход в месяц: "+(t.inc||"нет")+"\nРасходы в месяц: "+(t.spend||"нет")+"\nНужно в месяц: "+(t.need||"нет")+"\nЧто удивило: "+(t.note||"нет");
-      if(st.res){ p.kl_persona=PERS[st.res.p].n; p.kl_step=String(st.res.s); p.kl_leak=LEAKS[st.res.l].n; }
+      if(st.res){ p.kl_persona=PERS[st.res.p].n; p.kl_step=String(st.res.s); p.kl_leak=LEAKS[st.res.l].t; }
       var row={form:"КЛЕВЕР задание 1"}; for(var k in p) row[k]=p[k]; sheet(row);
       g.disabled=true; g.textContent="Отправляю…";
       if(!st.diagSent) sendDiag();
