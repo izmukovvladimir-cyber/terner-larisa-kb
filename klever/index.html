@@ -128,8 +128,10 @@ try{ if(window.Telegram&&Telegram.WebApp){ TG=Telegram.WebApp; TG.ready(); try{T
 var P=new URLSearchParams(location.search);
 var CID=(P.get("cid")||"").replace(/[^0-9a-fA-F-]/g,"").slice(0,40);
 var TEST=P.get("test")==="1";
-var NAME=String(U.first_name||P.get("n")||"").replace(/[<>{}]/g,"").trim().slice(0,40);
-if(/^\{\{/.test(P.get("n")||"")) NAME="";
+var NAME=String(U.first_name||P.get("n")||"");
+if(/^\s*\{\{/.test(NAME)) NAME="";
+// first word only, letters/hyphen: "Лариса Тернер - 💸 масштаб" -> "Лариса"
+NAME=((NAME.match(/[A-Za-zА-Яа-яЁё][A-Za-zА-Яа-яЁё'-]*/)||[""])[0]).replace(/-+$/,"").slice(0,30);
 var PHOTO=U.photo_url||"";
 
 // ---- clover svg (same geometry as the mockups) ----
