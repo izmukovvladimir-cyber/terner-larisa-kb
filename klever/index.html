@@ -126,7 +126,8 @@ var LAR="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwME
 var TG=null, U={};
 try{ if(window.Telegram&&Telegram.WebApp){ TG=Telegram.WebApp; TG.ready(); try{TG.expand()}catch(e){} try{TG.setHeaderColor("#0e1834");TG.setBackgroundColor("#0e1834")}catch(e){} U=(TG.initDataUnsafe&&TG.initDataUnsafe.user)||{}; } }catch(e){}
 var P=new URLSearchParams(location.search);
-var CID=(P.get("cid")||"").replace(/[^0-9a-fA-F-]/g,"").slice(0,40);
+var SP=(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param)||P.get("tgWebAppStartParam")||"";
+var CID=(P.get("cid")||SP||"").replace(/[^0-9a-fA-F-]/g,"").slice(0,40);
 var TEST=P.get("test")==="1";
 var NAME=String(U.first_name||P.get("n")||"");
 if(/^\s*\{\{/.test(NAME)) NAME="";
