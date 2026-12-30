@@ -365,7 +365,7 @@ function avatar(){
   return '<div class="ava"><div>'+ini+'</div></div>';
 }
 function leavesRow(){
-  return '<div class="leaves"><div class="l">'+mini(18)+'<span><b class="gold" style="font-size:17px">0</b> из 50 листочков</span></div><small>+10 за полный ответ</small></div><div class="track"><div></div></div>';
+  return '<div class="leaves"><div class="l">'+mini(18)+'<span><b class="gold" style="font-size:17px">0</b> из 50 листочков</span></div><small>+10 за каждый ответ</small></div><div class="track"><div></div></div>';
 }
 function rResult(){
   function cap(x){return x.charAt(0).toUpperCase()+x.slice(1)}
@@ -380,7 +380,7 @@ function rResult(){
    '<div class="sect"><div class="eyebrow">Ваш персонаж</div><h3>'+esc(P1.n)+'</h3><p>'+esc(P1.look)+'</p><p><b>Ваша сила:</b> '+esc(P1.force)+'</p><p><b>Где утекают деньги:</b> '+esc(P1.leak)+'</p></div>'+
    '<div class="sect"><div class="eyebrow">Ваша ступень</div><h3>Деньги = '+esc(S.n)+'</h3><p>'+esc(S.d)+'</p><p><b>Что держит на этой ступени:</b> '+esc(S.hold)+'</p></div>'+
    '<div class="sect"><div class="eyebrow">Место, где утекают деньги</div><h3>'+esc(cap(L.t))+'</h3><p>'+esc(L.d)+'</p><p><b>Где видно на цифрах:</b> '+esc(L.num)+'</p></div>'+
-   '<div class="sect"><p>За каждое задание следующих 5 дней вы получаете листочки клевера: за полный ответ 10, за короткий 5. 1 листочек = 100 ₽, а <b>50 листочков можно обменять на консультацию со мной</b>.</p></div>'+
+   '<div class="sect"><p>За каждое задание следующих 5 дней вы получаете листочки клевера: за каждый ответ 10, даже за короткий. <b>50 листочков это личная консультация со мной бесплатно</b>.</p></div>'+
    '<div class="sticky"><button class="btn" id="go">Мой шаг на сегодня</button></div></div>';
 }
 function rTask(){
@@ -397,12 +397,12 @@ function rTask(){
    '<div><label for="t1t">Что удивило</label><textarea id="t1t" style="min-height:96px" placeholder="Одна мысль: что удивило, когда считали">'+esc(t.note||"")+'</textarea></div></div>'+
    '<div id="errw"></div>'+
    '<div class="foot"><button class="btn" id="go">Отправить и получить +10 '+mini(20,"#14203f","#dcb878")+'</button>'+
-   '<p class="small">Короткий ответ тоже засчитывается: одна цифра или одна мысль дают +5.</p>'+
+   '<p class="small">Короткий ответ тоже засчитывается: одна цифра или одна мысль дают +10.</p>'+
    '<p class="small">Консультация с Ларисой: <b>5 000 ₽</b> или <b>50 листочков клевера</b></p></div></div>';
 }
 function rDone(){
   return header()+'<div class="scr"><div class="say"><div class="halo" style="margin:0 auto">'+clover(64)+'</div>'+
-   '<p>Спасибо'+(NAME?', '+esc(NAME):'')+'!</p><p>Ваши цифры у меня. Я прочитаю ответ и начислю листочки клевера. Следующий шаг уже ждёт вас в боте.</p></div>'+
+   '<p>Спасибо'+(NAME?', '+esc(NAME):'')+'!</p><p>Ваши цифры у меня. Листочки клевера уже начисляются в боте, там же вас ждёт следующий шаг.</p></div>'+
    '<div class="foot"><button class="btn" id="go">Вернуться в бот</button><button class="btn2" id="again">Посмотреть мой результат</button></div></div>';
 }
 
